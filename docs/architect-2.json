@@ -1,0 +1,2062 @@
+[
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A city wants to answer residents' emails about parking permits. About 80% ask one of twelve standard questions, and the rest need research in several systems. Which design gives the best balance of cost and coverage?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Classify each email, answer standard types with a prompt, and send the rest to an agent",
+    "w": "Routing keeps the frequent cases cheap and predictable, and spends agent cost only where the path is open-ended.",
+    "ok": 1
+   },
+   {
+    "t": "Send every email to one research agent with access to all systems, because it can also answer the twelve standard questions",
+    "w": "It can, but 80% of the traffic would pay for tool loops and delay that it doesn't need."
+   },
+   {
+    "t": "Answer only the twelve standard questions and return a fixed \"please call us\" text for all others",
+    "w": "One in five residents would get no help, although their questions could be researched."
+   },
+   {
+    "t": "Train staff to write the twelve standard answers faster and leave the whole process as it is",
+    "w": "This doesn't use the opportunity and leaves the volume with staff."
+   }
+  ],
+  "id": "architect-2-1"
+ },
+ {
+  "d": 7,
+  "q": [
+   [
+    "p",
+    "A platform team wants to give Claude Code access to the company's ticket system in all projects. Credentials must not be in the repository. Which approach is right?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A shared MCP configuration, with each user signing in personally",
+    "w": "The configuration is shared, while the secrets stay with the individual users.",
+    "ok": 1
+   },
+   {
+    "t": "A shared MCP configuration that contains the platform team's access token",
+    "w": "The secret would be visible in the repository's history."
+   },
+   {
+    "t": "A description of the ticket system in CLAUDE.md, including a password",
+    "w": "This has the same problem and gives no connection."
+   },
+   {
+    "t": "A screenshot of the ticket system in each project folder",
+    "w": "This is neither current nor usable."
+   }
+  ],
+  "id": "architect-2-68"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A chatbot is measured by the share of conversations that end without a transfer to a person. The share rises from 60% to 75% after an update, but complaints rise too. What is the most likely explanation?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The metric rewards avoiding transfers, even when the problem isn't solved",
+    "w": "A proxy metric can improve while the real goal gets worse, so it needs a counterpart such as confirmed solutions.",
+    "ok": 1
+   },
+   {
+    "t": "The complaints come from customers who aren't used to better service yet",
+    "w": "This assumes that the update is good and ignores the evidence."
+   },
+   {
+    "t": "The customers who complain now are the ones who would have been transferred and satisfied before",
+    "w": "This may explain some complaints, but it is an effect of the wrong target and not the underlying reason."
+   },
+   {
+    "t": "The update has made the model slower, which always leads to more transfers",
+    "w": "Transfers went down, so this doesn't match the data."
+   }
+  ],
+  "id": "architect-2-39"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A logistics company runs a planning agent whose tasks take between 5 and 90 minutes. Web requests in the company's platform end after 60 seconds. How should the agent be connected to the web application?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Run it as a background job with stored state, and fetch the result later",
+    "w": "Long work has to be separated from the request that starts it, with state that survives a lost connection.",
+    "ok": 1
+   },
+   {
+    "t": "Raise the timeout of the web platform to 90 minutes so that each request can wait for its result",
+    "w": "Connections held for that long are fragile, and any interruption loses the work."
+   },
+   {
+    "t": "Cut every task into pieces of 60 seconds and start a new agent without history for each piece",
+    "w": "Without shared state each piece loses what the earlier ones found."
+   },
+   {
+    "t": "Return a message after 60 seconds that asks the user to start the same task again",
+    "w": "The task would never finish, and each attempt costs money."
+   }
+  ],
+  "id": "architect-2-3"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A manufacturer wants to replace a rule-based system that has decided on warranty claims for ten years with 99.5% accuracy. The aim is \"to use modern AI\". What is the best advice from the architect?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Keep the rules for the decision, and use Claude to interpret free-text descriptions",
+    "w": "The existing system works. Value lies in the unstructured parts that rules can't handle.",
+    "ok": 1
+   },
+   {
+    "t": "Replace the rules step by step with a language model that learns them from ten years of past decisions",
+    "w": "This risks a very accurate process for no stated benefit."
+   },
+   {
+    "t": "Run both systems forever and let a third model decide each time they disagree",
+    "w": "This multiplies cost and complexity without solving a known problem."
+   },
+   {
+    "t": "Refuse any use of AI, because a rule-based system is always better than a language model",
+    "w": "Free text is a real weakness of rules, so there is an opportunity."
+   }
+  ],
+  "id": "architect-2-8"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A long conversation must change behavior midway: from now on, answers should be in formal language. The system prompt is large and cached. What is the most cache-friendly way to do this on a model that supports it?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Append a system message with the new instruction after the existing messages",
+    "w": "The earlier prefix stays unchanged, so the cache still matches, and the instruction has operator authority.",
+    "ok": 1
+   },
+   {
+    "t": "Edit the system prompt at the start and send the full conversation again",
+    "w": "A change at the start invalidates the cache for everything after it."
+   },
+   {
+    "t": "Delete the earlier messages so that only the new instruction remains",
+    "w": "The conversation's content would be lost."
+   },
+   {
+    "t": "Switch to another model that uses formal language by default",
+    "w": "Caches belong to one model, so everything would be processed again."
+   }
+  ],
+  "id": "architect-2-18"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "An assistant should use a company's product names correctly. There are 40 names, and they rarely change. Where should they go?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "In the stable part of the system prompt, before the cache breakpoint",
+    "w": "A short, stable list that every request needs belongs in the cached prefix.",
+    "ok": 1
+   },
+   {
+    "t": "In a vector database that is searched before each answer, so that only the needed names are loaded",
+    "w": "Search adds a step that can miss, for a list that easily fits in the prompt."
+   },
+   {
+    "t": "In a tool that the assistant can call when it is unsure of a name",
+    "w": "The assistant may not notice that it is unsure, and each call takes time."
+   },
+   {
+    "t": "In a fine-tuned model that is trained again when a name changes",
+    "w": "This is a heavy process for 40 words."
+   }
+  ],
+  "id": "architect-2-16"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "Two configurations are compared on 40 test cases. Configuration B wins on 22, A on 18. The team wants to choose B because it is \"clearly better\". What is the best response?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The gap may be chance; test more cases, or decide by cost and speed",
+    "w": "A result of 22 to 18 is well within the range of random variation.",
+    "ok": 1
+   },
+   {
+    "t": "B is better, because it has won more than half of the cases",
+    "w": "A small majority in a small sample isn't a reliable sign."
+   },
+   {
+    "t": "B is better, but only if a second run on the same 40 cases gives the same result",
+    "w": "Repeating the same few cases reduces the variation between runs, not the uncertainty from the small selection."
+   },
+   {
+    "t": "The cases on which A won should be removed from the test",
+    "w": "This would falsify the result."
+   }
+  ],
+  "id": "architect-2-42"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A team has 60 evaluation cases for a contract assistant. All are contracts in English, while 35% of real contracts are in Spanish. The overall score is 94%. What should the architect say about this result?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "It says nothing about Spanish; add such cases and report scores by language",
+    "w": "An average over cases that leave out a large group hides that group's quality.",
+    "ok": 1
+   },
+   {
+    "t": "It is reliable, because the contracts have the same structure and legal meaning in both languages",
+    "w": "Quality can differ between languages even when the content is similar, so it has to be measured."
+   },
+   {
+    "t": "It can be multiplied by 65% to estimate the overall quality",
+    "w": "This would assume that every Spanish contract fails."
+   },
+   {
+    "t": "It is sufficient, because 60 cases are enough for any system",
+    "w": "The number isn't the problem. The selection is."
+   }
+  ],
+  "id": "architect-2-38"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "A company learns that a provider's terms for data use will change in two months. The architect is asked what to do. What is the best first step?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Compare them with the company's obligations and find the affected systems",
+    "w": "Only this comparison shows whether a change to a system or contract is needed.",
+    "ok": 1
+   },
+   {
+    "t": "Switch off all AI systems on the same day",
+    "w": "This causes damage without knowing whether there is a problem."
+   },
+   {
+    "t": "Wait until the terms apply and then examine them",
+    "w": "The time to react would be lost."
+   },
+   {
+    "t": "Ask the provider for an exception that keeps the old terms for all of the company's systems",
+    "w": "This may become necessary, but first the company has to know whether the new terms are a problem."
+   }
+  ],
+  "id": "architect-2-60"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "An evaluation of a summary tool needs 500 human ratings, but experts have time for only 50. What is a sound approach?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Calibrate an LLM judge on the 50 ratings, then let it rate the rest",
+    "w": "Scarce expert time is used where it has the most effect: defining and checking the standard.",
+    "ok": 1
+   },
+   {
+    "t": "Rate 50 summaries and claim that the other 450 are of the same quality",
+    "w": "The estimate is uncertain, and rare errors stay hidden."
+   },
+   {
+    "t": "Let the tool itself rate all 500 summaries that it has written",
+    "w": "Rating one's own work is prone to bias."
+   },
+   {
+    "t": "Let colleagues from other departments rate the other 450 with a short written guide",
+    "w": "Without subject knowledge they can't judge whether the content is right."
+   }
+  ],
+  "id": "architect-2-40"
+ },
+ {
+  "d": 7,
+  "q": [
+   [
+    "p",
+    "A build agent runs in CI with a token that can write to all of the company's repositories. It only needs to comment on pull requests in one of them. What should be changed?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Give it a short-lived token limited to comments in this repository",
+    "w": "The possible damage is limited if the token is leaked or misused.",
+    "ok": 1
+   },
+   {
+    "t": "Keep the token, but store it in an encrypted file in the repository",
+    "w": "The rights would still be far too broad."
+   },
+   {
+    "t": "Keep the token and check once a year whether it has been misused",
+    "w": "Misuse would be found much too late."
+   },
+   {
+    "t": "Let the agent use the personal account of the developer who opened the pull request",
+    "w": "Actions could no longer be told apart, and the rights would be broad again."
+   }
+  ],
+  "id": "architect-2-70"
+ },
+ {
+  "d": 6,
+  "q": [
+   [
+    "p",
+    "Two departments want different things from an assistant: sales wants quick answers, and legal wants every answer checked by a person. What is the best way to reach a decision?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Sort the questions by risk, and agree on speed and checks for each type",
+    "w": "The conflict can be resolved when it's discussed for concrete cases and not in general.",
+    "ok": 1
+   },
+   {
+    "t": "Let the department with the larger budget decide for both",
+    "w": "Budget doesn't say which risk is acceptable."
+   },
+   {
+    "t": "Build two assistants that don't know about each other",
+    "w": "Customers could receive contradictory answers."
+   },
+   {
+    "t": "Start with a person checking every answer, and drop the check after three months",
+    "w": "This delays the conflict. After three months the risky questions would go unchecked."
+   }
+  ],
+  "id": "architect-2-64"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A partner's system can only exchange data through nightly files. The business wants an assistant that answers questions about partner orders. How should the architect deal with the delay?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Load the files into a store, and show the age of the data with each answer",
+    "w": "Users can judge the answer correctly if they know how old the data is.",
+    "ok": 1
+   },
+   {
+    "t": "Tell the model to assume that all orders have moved one step further since the last file",
+    "w": "Guessed progress would often be wrong."
+   },
+   {
+    "t": "Leave out any reference to the age of the data, to avoid confusing users",
+    "w": "Users would take old data for current data."
+   },
+   {
+    "t": "Wait with the project until the partner offers an interface that delivers data in real time",
+    "w": "Many questions can be answered well with yesterday's data, as long as its age is clear."
+   }
+  ],
+  "id": "architect-2-34"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A company uses the most capable model for a nightly job that extracts order numbers from emails. A small model reaches the same 99.6% accuracy on the test set. What should the architect recommend?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Move the job to the small model and keep the test set as a regression check",
+    "w": "Equal measured quality at a lower price is a clear reason, and the check protects it over time.",
+    "ok": 1
+   },
+   {
+    "t": "Keep the most capable model, because the job might become more difficult in the future",
+    "w": "Paying now for a possible future need isn't justified. The model can be changed then."
+   },
+   {
+    "t": "Split the emails evenly between both models to spread the risk of an outage",
+    "w": "Both models come from the same service, and half of the job would still cost too much."
+   },
+   {
+    "t": "Use the small model first and check each of its results with the most capable one before saving it",
+    "w": "Checking everything costs as much as before, plus the small model."
+   }
+  ],
+  "id": "architect-2-14"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An assistant finds the right documents for \"How do I return an item?\" but not for \"I don't want this anymore, what now?\" What is a suitable improvement to retrieval?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Rewrite the user's message into clear search queries before searching",
+    "w": "A query step connects everyday language with the vocabulary of the documents.",
+    "ok": 1
+   },
+   {
+    "t": "Require users to choose from a list of official terms before they can ask",
+    "w": "This makes the assistant harder to use and removes the benefit of free language."
+   },
+   {
+    "t": "Raise the number of results from 5 to 50, so that the right one is more likely to be included",
+    "w": "The match is poor because the words differ. More results add mostly irrelevant text."
+   },
+   {
+    "t": "Increase the length of the answers, so that more topics are covered",
+    "w": "The answer can't use a document that wasn't found."
+   }
+  ],
+  "id": "architect-2-27"
+ },
+ {
+  "d": 6,
+  "q": [
+   [
+    "p",
+    "A customer's request for proposal demands \"no hallucinations\". How should the architect answer?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Explain that they can't be excluded, and offer a measured error rate and sources",
+    "w": "This is honest and gives the customer something that can be tested.",
+    "ok": 1
+   },
+   {
+    "t": "Confirm the requirement, because retrieval with source citations removes hallucinations completely",
+    "w": "Retrieval reduces them, but errors remain possible."
+   },
+   {
+    "t": "Accept the requirement, but define hallucination in the contract so narrowly that it never applies",
+    "w": "This hides the risk from the customer and damages trust when errors appear."
+   },
+   {
+    "t": "Advise the customer against any use of AI",
+    "w": "Many uses are possible with suitable controls."
+   }
+  ],
+  "id": "architect-2-61"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "A clinic's assistant sorts patient messages by urgency. When is an automatic decision without human review most defensible?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "When a message is moved up in urgency, since an error costs only attention",
+    "w": "The direction of the error decides. Moving up is safe, but moving down can harm a patient.",
+    "ok": 1
+   },
+   {
+    "t": "When a message is moved down in urgency, because this relieves the staff",
+    "w": "An error could delay help in an emergency."
+   },
+   {
+    "t": "When the model reports a confidence of more than 90% in its decision",
+    "w": "A model's own confidence may be badly calibrated, and an error downward can still harm a patient."
+   },
+   {
+    "t": "When the patient has written very politely",
+    "w": "Tone says nothing about urgency."
+   }
+  ],
+  "id": "architect-2-59"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A production agent's quality dropped, and the team wants to know at which step. The logs contain only the user's question and the final answer. What is the most important improvement?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Traces of every model and tool call, with versions, under a common ID",
+    "w": "Only a view of the individual steps shows where the process goes wrong.",
+    "ok": 1
+   },
+   {
+    "t": "A longer storage period for the existing logs, so that more cases are available",
+    "w": "More records without the steps don't answer the question."
+   },
+   {
+    "t": "A dashboard that shows error rates, response times and token use for each day",
+    "w": "These show that something changed, but not which step gave a wrong result."
+   },
+   {
+    "t": "A survey that asks users which step they believe has failed",
+    "w": "Users see only the final answer."
+   }
+  ],
+  "id": "architect-2-30"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "An AI register lists all AI systems in a company. One entry reads: \"Chatbot, in use since May, no problems.\" What does a useful entry need in addition?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Purpose, owner, data used, risk level, controls and last review date",
+    "w": "This information allows oversight and shows who has to act.",
+    "ok": 1
+   },
+   {
+    "t": "The number of lines of code and the programming language",
+    "w": "These are technical details without relevance to risk."
+   },
+   {
+    "t": "The number of users, the monthly cost and the satisfaction rating since the launch",
+    "w": "These describe use, not risk or responsibility."
+   },
+   {
+    "t": "The provider's price list",
+    "w": "Costs are recorded elsewhere and say nothing about risk."
+   }
+  ],
+  "id": "architect-2-57"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "In a red-team test, testers manage to get the assistant to give out internal prices by dividing the question into many harmless parts. What is the best lesson?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Limit the internal data it can reach, and also examine whole conversations",
+    "w": "Checking single messages misses attacks over several steps, and data that can't be reached can't leak.",
+    "ok": 1
+   },
+   {
+    "t": "Block the testers' accounts, since they have broken the rules",
+    "w": "The testers did their job. The weakness would remain."
+   },
+   {
+    "t": "Allow only one question per conversation",
+    "w": "This would make the assistant almost useless, and attackers can start new conversations."
+   },
+   {
+    "t": "Add the question used in the test to a list of blocked questions",
+    "w": "The next attacker will divide the question differently."
+   }
+  ],
+  "id": "architect-2-58"
+ },
+ {
+  "d": 6,
+  "q": [
+   [
+    "p",
+    "A department head wants to extend a pilot project to all 40 branches after two successful weeks in one branch. What should the architect recommend?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "An extension in stages, with success criteria and a decision after each stage",
+    "w": "Branches differ, and stages limit the damage if assumptions prove wrong.",
+    "ok": 1
+   },
+   {
+    "t": "An extension to all branches at once, because the pilot was successful",
+    "w": "One branch over two weeks doesn't show how the others will react."
+   },
+   {
+    "t": "Another year in the same branch to collect more data",
+    "w": "This costs time without showing anything about other branches."
+   },
+   {
+    "t": "An extension to all branches that use the same software as the pilot branch",
+    "w": "Similar software doesn't mean similar staff, customers or processes."
+   }
+  ],
+  "id": "architect-2-62"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An assistant has a tool that runs any SQL statement against the sales database. The security team asks for a safer integration that still answers varied questions. What is the best proposal?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A read-only database role on approved views, with limits on rows and run time",
+    "w": "The database enforces what can be read and how much, while flexible questions remain possible.",
+    "ok": 1
+   },
+   {
+    "t": "The same tool, with a prompt that allows only SELECT statements",
+    "w": "A prompt can be ignored or bypassed, and the role could still change data."
+   },
+   {
+    "t": "A filter in the application that rejects every statement containing DELETE, UPDATE or DROP",
+    "w": "Text filters are easy to get around, and the role could still read everything."
+   },
+   {
+    "t": "A copy of the tool for each department, all using the same administrator account",
+    "w": "The number of copies doesn't change the rights of the account."
+   }
+  ],
+  "id": "architect-2-23"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "An architect must choose the effort level for an agent that fixes software defects. What is the most reliable way to decide?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Compare success rate, cost per solved defect and time at several levels",
+    "w": "The right level depends on the workload, and cost per completed task shows the real trade-off.",
+    "ok": 1
+   },
+   {
+    "t": "Choose the highest level, because defects are always worth the additional cost",
+    "w": "Higher effort doesn't always improve results, so the gain has to be measured."
+   },
+   {
+    "t": "Choose the lowest level that solves one typical defect, and use it for all the others",
+    "w": "One defect says little about the rest, so this is a guess and not a measurement."
+   },
+   {
+    "t": "Choose the level that the vendor used in its own published benchmarks",
+    "w": "Published tests don't represent this code base."
+   }
+  ],
+  "id": "architect-2-19"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A bank's credit memo assistant uses a chain of extract, analyze and write. Errors in extraction are found only by the reader of the final memo. Which addition gives the most value for the least complexity?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A check in code after extraction for totals, required fields and plausible ranges",
+    "w": "Early checks stop bad data from reaching later steps, and arithmetic is cheap to verify in code.",
+    "ok": 1
+   },
+   {
+    "t": "An orchestrator that decides after each step which specialist agent should continue the work on the memo",
+    "w": "This adds dynamic behavior, but the wrong figures would still pass through unchecked."
+   },
+   {
+    "t": "A final step in which the model rates its own confidence in the whole memo from 1 to 10",
+    "w": "A self-rating comes late and doesn't show which figure is wrong."
+   },
+   {
+    "t": "A second complete run of the chain, whose memo is delivered together with the first one",
+    "w": "The reader would have to compare two memos and still check the numbers."
+   }
+  ],
+  "id": "architect-2-5"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "A bank's assistant explains credit decisions. The regulator demands that the reasons given are the real ones. The decision is made by a scoring system. What should the architect ensure?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The scoring system passes its actual factors, and the assistant only rewords them",
+    "w": "The explanation is tied to the real cause and isn't invented by the model.",
+    "ok": 1
+   },
+   {
+    "t": "The assistant derives the most likely reasons from the customer's data and the bank's published criteria",
+    "w": "Likely reasons may differ from the real ones."
+   },
+   {
+    "t": "The assistant gives the same general reasons to all customers",
+    "w": "This doesn't explain the individual decision."
+   },
+   {
+    "t": "The assistant refuses to talk about reasons and refers to the terms of the contract",
+    "w": "The duty to explain wouldn't be fulfilled."
+   }
+  ],
+  "id": "architect-2-50"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A team wants to add long-term memory so that a tutoring agent remembers each student's progress for a school year. Which design is most appropriate?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Store progress records outside the conversation and load the relevant part per lesson",
+    "w": "Durable, selective state scales over a year and can be inspected, corrected and deleted.",
+    "ok": 1
+   },
+   {
+    "t": "Keep one conversation per student open for the whole year, with automatic compaction when it gets long",
+    "w": "Repeated summaries lose detail over a year, and single facts can't be inspected, corrected or deleted."
+   },
+   {
+    "t": "Fine-tune a separate model for each student at the end of every week of lessons",
+    "w": "This is costly and slow, and single facts can't be corrected or removed."
+   },
+   {
+    "t": "Ask the student at the beginning of each lesson to describe everything learned so far",
+    "w": "This is unreliable and puts the burden on the student."
+   }
+  ],
+  "id": "architect-2-12"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A system prompt lists 45 separate rules, many of them exceptions to other rules. The assistant follows most but misses different ones each time. What is the best way to improve the prompt?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Rewrite it around a few explained principles, and test which rules are still needed",
+    "w": "Fewer, explained principles are easier to apply to new cases than a long list of exceptions.",
+    "ok": 1
+   },
+   {
+    "t": "Number the rules by priority, so that the assistant knows which rule wins when two of them conflict",
+    "w": "A strict order helps with some conflicts, but 45 rules remain, and the right priority often depends on the case."
+   },
+   {
+    "t": "Add a 46th rule which says that all the other rules are equally important",
+    "w": "This gives no help when rules compete with each other."
+   },
+   {
+    "t": "Repeat the full list at the end of each user message during the conversation",
+    "w": "This multiplies the tokens and keeps the confusing structure."
+   }
+  ],
+  "id": "architect-2-15"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A design review compares two options for a compliance report: a single prompt, or an evaluator that checks a draft against 15 written criteria and sends it back for revision. Which condition most favors the evaluator loop?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The criteria are clear, and drafts measurably improve after feedback",
+    "w": "The pattern works when quality can be judged and feedback leads to better drafts.",
+    "ok": 1
+   },
+   {
+    "t": "The report must be delivered within two seconds of the user's request",
+    "w": "Several rounds of generation would take too long."
+   },
+   {
+    "t": "The reviewers can't agree on what a good report looks like, so a second opinion is needed",
+    "w": "Without clear criteria the evaluator has nothing reliable to check."
+   },
+   {
+    "t": "The first draft already meets all 15 criteria in 99% of cases",
+    "w": "There would be hardly anything left to improve."
+   }
+  ],
+  "id": "architect-2-10"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "An assistant answers a question about opening hours wrongly. The trace shows that the tool returned the hours correctly, but in UTC. The assistant presented them as local time. What is the best fix?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Return local times with their time zone from the tool, and test such cases",
+    "w": "The data was ambiguous for its purpose. A clear tool response prevents the error at its source.",
+    "ok": 1
+   },
+   {
+    "t": "Tell the model in the prompt to convert all times to the customer's zone",
+    "w": "Without a zone in the data, the model can't know what it is converting from."
+   },
+   {
+    "t": "Remove the tool and write the opening hours into the prompt",
+    "w": "The hours can change, and the general problem with times would remain."
+   },
+   {
+    "t": "Tell users to convert all times themselves",
+    "w": "The error is passed on to the customer."
+   }
+  ],
+  "id": "architect-2-43"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "An agent in accounting prepares payments, and an employee releases them. Which information should the release screen show so that the check is effective?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Recipient, amount, invoice and any deviation from earlier payments",
+    "w": "The employee can recognize errors only if the relevant facts and anomalies are visible.",
+    "ok": 1
+   },
+   {
+    "t": "The agent's recommendation with a confidence value and a button to release",
+    "w": "This encourages approval without a check."
+   },
+   {
+    "t": "The agent's complete log with all its intermediate steps",
+    "w": "The important facts would be buried in detail."
+   },
+   {
+    "t": "The amount and the due date, so that the employee can decide quickly",
+    "w": "A wrong recipient would go unnoticed."
+   }
+  ],
+  "id": "architect-2-53"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A retailer wants an assistant that can change delivery addresses. The architect must decide how much autonomy it gets. Which TWO factors should weigh most in this decision?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "How easily a wrong change can be noticed and undone",
+    "w": "Reversible actions with quick detection can be automated more safely.",
+    "ok": 1
+   },
+   {
+    "t": "How much harm a wrong or fraudulent change could cause",
+    "w": "The possible impact determines how strong the controls must be.",
+    "ok": 1
+   },
+   {
+    "t": "How many tokens an address change uses on average",
+    "w": "Token use affects cost, not the acceptable level of autonomy."
+   },
+   {
+    "t": "Whether competitors already let their assistants change addresses",
+    "w": "Other companies' choices don't change this company's risk."
+   },
+   {
+    "t": "Whether the assistant's replies sound confident to customers",
+    "w": "A confident tone says nothing about correctness."
+   }
+  ],
+  "id": "architect-2-11"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "An agent for IT tickets works well but costs $1.40 per ticket. Traces show that 60% of the cost comes from one step in which it reads complete log files of up to 150,000 tokens. Which change should be tested first?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Filter the logs in code so that only relevant sections reach the model",
+    "w": "The largest cost driver is irrelevant input, which conventional code can remove cheaply.",
+    "ok": 1
+   },
+   {
+    "t": "Replace the agent's model with the cheapest one available for all steps of the process",
+    "w": "Cost would fall, but so might quality in the steps that already work well."
+   },
+   {
+    "t": "Limit the agent to one tool call per ticket, whatever the ticket is about",
+    "w": "Many tickets could no longer be solved, and one log file could still be large."
+   },
+   {
+    "t": "Ask users to write shorter tickets, so that the agent has less text to process",
+    "w": "The tickets aren't what makes the input large."
+   }
+  ],
+  "id": "architect-2-9"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "Several agents write to the same project plan. Sometimes one agent overwrites changes made by another a few seconds earlier. Which integration control solves this?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Version checks on write that reject updates based on an old version",
+    "w": "Optimistic concurrency control detects the conflict where it happens.",
+    "ok": 1
+   },
+   {
+    "t": "A rule in each agent's prompt to read the plan again shortly before each change",
+    "w": "This shortens the gap but doesn't close it. Another agent can still write in between."
+   },
+   {
+    "t": "A longer pause between the actions of each agent",
+    "w": "This makes conflicts less likely, but doesn't exclude them."
+   },
+   {
+    "t": "A nightly backup of the plan that can be restored if something is lost",
+    "w": "A restore would also remove newer correct changes."
+   }
+  ],
+  "id": "architect-2-28"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "After an update, an assistant gives good answers to most questions, but the evaluation shows that it now finds only 70% of the relevant documents, down from 90%. Why should the team act although the answers still look good?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Missing evidence leads to incomplete answers that still sound convincing",
+    "w": "Component metrics show weaknesses before users notice them.",
+    "ok": 1
+   },
+   {
+    "t": "The metric for search is always more important than the quality of the answers",
+    "w": "Both matter. The end result remains the goal."
+   },
+   {
+    "t": "The remaining 70% will also be lost soon if the search index isn't rebuilt",
+    "w": "Nothing in the data suggests that the value will keep falling."
+   },
+   {
+    "t": "The team should not act, because users judge only the answers",
+    "w": "Users often can't recognize that something is missing."
+   }
+  ],
+  "id": "architect-2-49"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A team wants to reduce the cost of an agent. It has three ideas: caching, a smaller model, and shorter tool results. In which order should they be tested?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Caching and shorter tool results first, then the smaller model with an evaluation",
+    "w": "Measures without a loss of quality come first. Those with a trade-off need evidence.",
+    "ok": 1
+   },
+   {
+    "t": "The smaller model first, because the price list shows by far the largest difference there",
+    "w": "It has the highest risk for quality and isn't needed if the others are enough."
+   },
+   {
+    "t": "All three at once, so that the full saving is reached immediately",
+    "w": "If quality falls, nobody knows which measure caused it."
+   },
+   {
+    "t": "None of them, because each cost measure lowers quality",
+    "w": "Caching doesn't change the content that the model sees."
+   }
+  ],
+  "id": "architect-2-45"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "An agent solves 80% of its test tasks. In the failed cases it often stops too early and reports success. Which TWO measures address this?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Give the agent a way to check its result, such as running the tests, and require it before it reports success",
+    "w": "Verification against reality replaces an unfounded claim.",
+    "ok": 1
+   },
+   {
+    "t": "Add a grader that checks the real end state and not the agent's report",
+    "w": "The evaluation then measures what was achieved.",
+    "ok": 1
+   },
+   {
+    "t": "Ask the agent to sound more modest in its final report",
+    "w": "The tone changes, but the task remains unfinished."
+   },
+   {
+    "t": "Shorten the time limit so that the agent finishes sooner",
+    "w": "It already stops too early."
+   },
+   {
+    "t": "Count tasks as solved if the agent is sure of its result",
+    "w": "This is exactly the wrong signal."
+   }
+  ],
+  "id": "architect-2-46"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A legal team wants the assistant to explain how it reached a conclusion. Which request produces the most useful explanation for a reviewer?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The conclusion with its source clauses, its assumptions and what would change it",
+    "w": "These parts can be checked against the documents, which is what a reviewer needs.",
+    "ok": 1
+   },
+   {
+    "t": "A detailed report of every thought the model had while it was working on the conclusion",
+    "w": "A long account is hard to check and isn't guaranteed to reflect what caused the answer."
+   },
+   {
+    "t": "A percentage that shows how certain the model is about the conclusion",
+    "w": "A number gives no reasons and may not be calibrated."
+   },
+   {
+    "t": "The conclusion only, because explanations make the answer less accurate",
+    "w": "Stating evidence usually helps, and the reviewer needs it."
+   }
+  ],
+  "id": "architect-2-20"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A software vendor wants to offer its Claude-based assistant to 300 business customers. Each has its own documents and rules. Which design principle matters most for the shared platform?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Separate each customer's data, credentials and rules in the platform's code",
+    "w": "Tenant isolation has to hold regardless of what a prompt or a model does.",
+    "ok": 1
+   },
+   {
+    "t": "Put the rules of all customers into one prompt, with a heading for each customer's name",
+    "w": "Rules can leak between customers, and the prompt grows with each new one."
+   },
+   {
+    "t": "Use one search index for all documents and tell the model to use only the right customer's files",
+    "w": "Access control would depend on the model's compliance."
+   },
+   {
+    "t": "Choose the model with the largest context window so that all customers fit into one session",
+    "w": "Mixing customers in one session is the problem, not the solution."
+   }
+  ],
+  "id": "architect-2-6"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "Two architects disagree about a claims assistant. One wants the model to calculate the payout. The other wants the model to extract the facts and code to apply the payout formula. Which position is stronger, and why?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The second, because a formula in code is exact, testable and easy to audit",
+    "w": "Use the model for interpretation and code for deterministic rules.",
+    "ok": 1
+   },
+   {
+    "t": "The first, because modern models calculate correctly in most cases and this saves a component",
+    "w": "\"Most cases\" isn't enough for payments, when code is always exact."
+   },
+   {
+    "t": "The first, because a formula in code can't be changed when the payout rules change",
+    "w": "Code can be changed, versioned and tested like any other rule."
+   },
+   {
+    "t": "The second, because language models aren't able to extract facts and calculate in one request",
+    "w": "They are able to. The point is reliability and auditability, not ability."
+   }
+  ],
+  "id": "architect-2-13"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An agent uses a tool that returns search results with internal IDs such as \"8f3a-22c1\". It then mixes up the IDs in later calls. What is the best improvement to the tool's response?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Return meaningful names together with short references for the next call",
+    "w": "Readable identifiers lower the risk of confusion and help the agent to reason.",
+    "ok": 1
+   },
+   {
+    "t": "Return longer IDs, so that they are easier to tell apart",
+    "w": "Longer random strings are even harder to handle correctly."
+   },
+   {
+    "t": "Return the results without any reference, so that nothing can be mixed up",
+    "w": "The agent then can't refer to a result at all."
+   },
+   {
+    "t": "Return the full record behind each ID, so that the agent no longer needs the ID",
+    "w": "The context would grow a lot, and the agent still needs a reference for later calls."
+   }
+  ],
+  "id": "architect-2-36"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A team notices that its assistant answers worse when 30 documents are supplied than when 5 well-chosen ones are, although both fit in the context window. What does this show?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Relevance matters as well as capacity, so documents should be selected with care",
+    "w": "Irrelevant material competes for attention even when there is room for it.",
+    "ok": 1
+   },
+   {
+    "t": "The context window is smaller than documented, so the last 25 documents are cut off",
+    "w": "Input that is too long produces an error. It isn't silently cut off."
+   },
+   {
+    "t": "The model can process only five documents in one request, whatever their length",
+    "w": "There is no such limit on the number of texts."
+   },
+   {
+    "t": "The documents should be sent as 30 separate messages so that each one gets the same attention",
+    "w": "Splitting them changes the form, not the amount of irrelevant content."
+   }
+  ],
+  "id": "architect-2-17"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A company tests a new assistant with volunteers from its own IT department. They rate it 4.7 out of 5. What limits the value of this result for a launch with customers?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The testers know the subject, so they differ from real customers",
+    "w": "A test group should resemble the later users.",
+    "ok": 1
+   },
+   {
+    "t": "Ratings from people can never be used to evaluate a system",
+    "w": "Human ratings are valuable if the group and the method are right."
+   },
+   {
+    "t": "A scale up to 5 is too short to measure the quality of an assistant",
+    "w": "The length of the scale isn't the main limit here."
+   },
+   {
+    "t": "The volunteers rated the assistant, but their ratings weren't checked by an LLM judge",
+    "w": "A judge can't replace the missing group of real customers."
+   }
+  ],
+  "id": "architect-2-48"
+ },
+ {
+  "d": 7,
+  "q": [
+   [
+    "p",
+    "An AI-assisted review of pull requests finds many trivial issues, and developers begin to ignore all its comments. What should be changed?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Limit it to serious categories, and measure how many comments lead to a change",
+    "w": "Fewer, relevant comments win back attention, and the measurement shows whether it works.",
+    "ok": 1
+   },
+   {
+    "t": "Block merging until each comment has been answered",
+    "w": "This increases the annoyance and slows down the work."
+   },
+   {
+    "t": "Use a more capable model that explains each of its comments in more detail",
+    "w": "Longer comments on trivial issues are still ignored."
+   },
+   {
+    "t": "Hide the comments and send them by email once a month",
+    "w": "The feedback would come far too late."
+   }
+  ],
+  "id": "architect-2-69"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A fraud assistant finds 95 of 100 fraud cases, but marks 400 honest customers out of 10,000 as suspicious. Management knows only the figure \"96% accuracy\". What is missing for a good decision?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The two kinds of error, missed fraud and blocked honest customers, with their cost",
+    "w": "With rare events, accuracy hides which errors happen and what they cost.",
+    "ok": 1
+   },
+   {
+    "t": "A more exact figure for accuracy, with two decimal places",
+    "w": "More decimals don't separate the kinds of error."
+   },
+   {
+    "t": "The name of the model and the length of the prompt",
+    "w": "These don't help to judge the effect on customers."
+   },
+   {
+    "t": "A comparison with the accuracy of the previous system on the same customers",
+    "w": "This would help, but accuracy would still hide which kind of error was made."
+   }
+  ],
+  "id": "architect-2-41"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "Search results for a technical handbook often contain half a table or a step without its heading. Answers are then incomplete. Which change addresses the cause?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Split along the document's structure, keep tables whole and add headings",
+    "w": "The chunks lose meaning because they are cut at arbitrary points.",
+    "ok": 1
+   },
+   {
+    "t": "Ask the model to guess the missing parts of a table from its general knowledge",
+    "w": "Guessing creates false technical data."
+   },
+   {
+    "t": "Reduce the chunk size so that more chunks fit into each prompt",
+    "w": "Smaller pieces would cut tables and steps even more often."
+   },
+   {
+    "t": "Replace the embedding model with a newer one and keep the present way of splitting the text",
+    "w": "Better embeddings don't restore content that was cut apart."
+   }
+  ],
+  "id": "architect-2-26"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "Which situation is the strongest argument for using several subagents instead of one agent?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The task splits into independent parts with heavy reading and short findings",
+    "w": "Parallel work and separate contexts pay off when parts are independent and results are small.",
+    "ok": 1
+   },
+   {
+    "t": "The task has many steps, and each step depends closely on the full details of the step before it",
+    "w": "Tightly coupled steps lose information at each handoff, so one context is better."
+   },
+   {
+    "t": "The task is short, but the team would like each department to be represented by its own agent",
+    "w": "An organization chart isn't a technical reason to split the work."
+   },
+   {
+    "t": "The task must be finished at the lowest possible token cost, whatever the time it takes",
+    "w": "Several agents usually use more tokens in total, not fewer."
+   }
+  ],
+  "id": "architect-2-4"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "A company wants to use customer chats to improve its prompts. The chats contain names, addresses and health information. What should happen first?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Clarify the legal basis and purpose, and remove or replace personal data",
+    "w": "Purpose, permission and data minimization come before any technical use.",
+    "ok": 1
+   },
+   {
+    "t": "Store the chats in a folder that only developers can open",
+    "w": "Limited access is useful, but doesn't answer whether this use is allowed."
+   },
+   {
+    "t": "Use only chats that are older than one year",
+    "w": "Age doesn't make personal data harmless."
+   },
+   {
+    "t": "Keep the chats only until the prompts have been improved, and then delete them",
+    "w": "Deleting them early is good practice, but the use still needs a legal basis."
+   }
+  ],
+  "id": "architect-2-52"
+ },
+ {
+  "d": 6,
+  "q": [
+   [
+    "p",
+    "A project ends, and the assistant goes into regular operation. Who should be named in the handover document, so that quality doesn't slowly decline?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "An owner with time and authority to change prompts, evaluations and content",
+    "w": "Without a responsible person, nobody reacts to changed products, policies or models.",
+    "ok": 1
+   },
+   {
+    "t": "The consultant who wrote the first prompts, under a contract for questions that come up later",
+    "w": "External persons aren't permanently available."
+   },
+   {
+    "t": "All users together, since they notice errors first",
+    "w": "When everybody is responsible, nobody acts."
+   },
+   {
+    "t": "Nobody, since the system has been tested completely",
+    "w": "Models, data and needs change after the test."
+   }
+  ],
+  "id": "architect-2-63"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A support tool sends the conversation, 60 tool definitions and a long style guide with each request. Input tokens dominate the bill, but caching is already in use and works. What should be examined next?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Which tool definitions and style rules each type of request really needs",
+    "w": "After caching, the next saving comes from not sending content that isn't used.",
+    "ok": 1
+   },
+   {
+    "t": "Whether the cache lifetime can be extended to a week for all requests",
+    "w": "Such a lifetime isn't offered, and the cache is already working."
+   },
+   {
+    "t": "Whether shorter answers would noticeably reduce the total number of input tokens",
+    "w": "Answers are output. They have only a small effect on later input."
+   },
+   {
+    "t": "Whether the same content could be sent as an image to save tokens",
+    "w": "Images also cost tokens, and text in images is harder to use."
+   }
+  ],
+  "id": "architect-2-22"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A travel agent calls a flight API that sometimes takes 20 seconds and fails in 5% of calls. When it fails, the whole conversation ends with an error. Which design is more robust?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A timeout with limited retries, then a clear tool error for the agent",
+    "w": "Temporary faults are absorbed, and lasting ones are passed on in a form that the agent can handle.",
+    "ok": 1
+   },
+   {
+    "t": "Unlimited retries until the API answers, while the user sees a loading symbol",
+    "w": "A longer outage would block the conversation forever."
+   },
+   {
+    "t": "The last known price from the cache, shown as if it were the current one",
+    "w": "Cached data can be a useful fallback, but only if the customer is told how old it is."
+   },
+   {
+    "t": "Unlimited parallel calls, so that the first successful answer can be used",
+    "w": "This multiplies the load on a service that is already struggling."
+   }
+  ],
+  "id": "architect-2-24"
+ },
+ {
+  "d": 2,
+  "q": [
+   [
+    "p",
+    "A prompt for a medical coding tool was developed with ten examples, all of them simple cases. In production it performs badly on patients with several conditions. Which TWO actions are most useful?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Add examples with several conditions and their correct codes",
+    "w": "Examples should cover the difficult patterns that occur in practice.",
+    "ok": 1
+   },
+   {
+    "t": "Add such cases to the evaluation set, so that the effect can be measured",
+    "w": "Without them, nobody can tell whether the change works.",
+    "ok": 1
+   },
+   {
+    "t": "Add twenty more examples of simple cases to strengthen the format",
+    "w": "The simple cases already work."
+   },
+   {
+    "t": "Remove all the examples, because examples always limit the model",
+    "w": "Well-chosen examples are among the strongest ways to guide a model."
+   },
+   {
+    "t": "Tell the model that the patients are fictional",
+    "w": "This has no connection with the error and is misleading."
+   }
+  ],
+  "id": "architect-2-21"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An internal chatbot must show salary bands only to HR staff. The documents are in one search index together with all other policies. Where should the restriction be applied?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "In the search step, by filtering on the user's verified permissions",
+    "w": "What the model never receives, it can't reveal.",
+    "ok": 1
+   },
+   {
+    "t": "In the answer step, by telling the model to leave out salary details for users outside HR",
+    "w": "The data would already be in the context and could be drawn out."
+   },
+   {
+    "t": "In the user interface, by hiding numbers that look like salaries",
+    "w": "The data has already been sent, and patterns miss some cases."
+   },
+   {
+    "t": "In a second model call that removes salary figures from answers for users outside HR",
+    "w": "This is a useful extra layer, but the data has already reached the model and the filter can miss some of it."
+   }
+  ],
+  "id": "architect-2-33"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "Which TWO signs suggest that a capability should be offered as an MCP server and not as a tool inside one application?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Several different applications or clients need the same capability",
+    "w": "A shared protocol avoids building it several times.",
+    "ok": 1
+   },
+   {
+    "t": "Another team owns the system and wants to control access and changes in one place",
+    "w": "The server provides a clear border of responsibility.",
+    "ok": 1
+   },
+   {
+    "t": "The capability is needed in only one place and consists of a short calculation",
+    "w": "A local function is simpler."
+   },
+   {
+    "t": "The capability must be available without any network connection between components",
+    "w": "A separate service adds connections."
+   },
+   {
+    "t": "The capability is a writing guideline that needs no access to other systems",
+    "w": "Instructions belong in a prompt or a Skill."
+   }
+  ],
+  "id": "architect-2-35"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An agent platform offers 200 tools through tool search. An evaluation shows that the agent often fails to find the right tool, although it exists. Which measure is most likely to help?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Improve names and descriptions with the words that tasks really use",
+    "w": "Tool search matches on these texts, so they decide whether a tool is found.",
+    "ok": 1
+   },
+   {
+    "t": "Load all 200 definitions at the start of each session, so that search is no longer needed",
+    "w": "This brings back the context load that search was meant to avoid."
+   },
+   {
+    "t": "Give all tools a similar name so that they form a consistent family",
+    "w": "Similar names make it harder to tell them apart."
+   },
+   {
+    "t": "Raise the limit on the agent's output, so that it can search for longer",
+    "w": "The problem is the match, not the length of the output."
+   }
+  ],
+  "id": "architect-2-31"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A question-and-answer system has a budget of 300 ms for search and 3 seconds in total. Measurements show 250 ms for search, 400 ms for reranking and 4 seconds for the answer. Where should optimization start?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "With the answer, by streaming, a shorter output or a faster model",
+    "w": "Generation takes most of the time, so this is where the largest gain is possible.",
+    "ok": 1
+   },
+   {
+    "t": "With search, because it is close to the limit of its budget",
+    "w": "It is within its budget and makes up only a small part."
+   },
+   {
+    "t": "With reranking, because it was not in the original plan",
+    "w": "Removing it would save 400 ms, but the target would still be missed."
+   },
+   {
+    "t": "With search and reranking together, because both run before the first word appears",
+    "w": "Together they take 650 ms. Even without them the target would be missed."
+   }
+  ],
+  "id": "architect-2-47"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "A model provider offers strong safety training. Why does a company in a regulated industry still need its own guardrails?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "It knows its own rules, data and risks, which general training can't cover",
+    "w": "Domain-specific limits have to be defined and enforced by the operator.",
+    "ok": 1
+   },
+   {
+    "t": "Safety training stops working as soon as a system prompt is used",
+    "w": "It remains effective, but isn't specific to the company."
+   },
+   {
+    "t": "Providers aren't allowed to offer safety training to regulated industries",
+    "w": "There is no such general rule."
+   },
+   {
+    "t": "Its own guardrails make tests with attackers unnecessary, because the rules are fixed in code",
+    "w": "Tests are still needed to show that guardrails work."
+   }
+  ],
+  "id": "architect-2-55"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "An application receives webhooks from a partner and starts an agent for each one. The partner sometimes sends the same event twice, and orders are then processed twice. What should be added?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A check on the event ID that ignores events already processed",
+    "w": "Delivery \"at least once\" is common, so the receiver must recognize duplicates.",
+    "ok": 1
+   },
+   {
+    "t": "A request to the partner to send each event only once in future",
+    "w": "Networks and retries make this impossible to guarantee."
+   },
+   {
+    "t": "A delay of one minute before each event is processed",
+    "w": "The second event would be processed as well, only later."
+   },
+   {
+    "t": "A prompt that tells the agent to check whether a similar order was created recently",
+    "w": "The check depends on the model, and two real orders can look alike."
+   }
+  ],
+  "id": "architect-2-29"
+ },
+ {
+  "d": 4,
+  "q": [
+   [
+    "p",
+    "A regression test fails after a model upgrade: answers are right, but dates are now written as \"9 January 2027\" where the test expects \"2027-01-09\". A downstream system reads these dates. What should be done?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Define the date format explicitly in the output schema, and keep the test",
+    "w": "The format was an unspoken assumption. The system depends on it, so it must be a stated requirement.",
+    "ok": 1
+   },
+   {
+    "t": "Remove the test, because the content of the answers is still right",
+    "w": "The downstream system would fail in production."
+   },
+   {
+    "t": "Go back to the old model for good and never upgrade",
+    "w": "Old models are retired at some point, and the assumption would remain hidden."
+   },
+   {
+    "t": "Change the test so that it accepts both formats, since both dates are correct",
+    "w": "The downstream system still needs a fixed format."
+   }
+  ],
+  "id": "architect-2-44"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "An HR assistant writes job advertisements. An analysis shows that it describes technical roles with words that, according to studies, put some groups off. Which measures are the most effective?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Guidelines with examples, an automatic term check and regular measurement",
+    "w": "Prevention, checking and monitoring work together and can be demonstrated.",
+    "ok": 1
+   },
+   {
+    "t": "A note under each advertisement that it was written by AI",
+    "w": "Transparency is useful, but doesn't change the wording."
+   },
+   {
+    "t": "A single review of all current advertisements by an outside expert",
+    "w": "This improves today's texts, but new ones would show the same problem."
+   },
+   {
+    "t": "Trust in the applicants, who know that the wording isn't meant badly",
+    "w": "The effect exists regardless of the intention."
+   }
+  ],
+  "id": "architect-2-54"
+ },
+ {
+  "d": 7,
+  "q": [
+   [
+    "p",
+    "A team has a hook that formats code after each edit. It takes 45 seconds, and developers complain about slow sessions. What is the best improvement?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Format only the changed file, and move slow checks to the end or to CI",
+    "w": "Quick feedback stays in the session, while expensive checks run less often.",
+    "ok": 1
+   },
+   {
+    "t": "Remove all hooks and ask Claude to format the code carefully",
+    "w": "The guarantee that a hook gives would be lost."
+   },
+   {
+    "t": "Tell developers to make fewer edits per session",
+    "w": "This adapts the work to the tool."
+   },
+   {
+    "t": "Raise the hook's timeout so that it no longer stops before it has finished",
+    "w": "The hook does finish. It is just slow."
+   }
+  ],
+  "id": "architect-2-67"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "A museum plans an audio guide that answers visitors' spoken questions. Answers must begin within about one second and draw on 200 short object descriptions. Which design is the best match?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "A fast model with a cached prompt, short answers and streaming output",
+    "w": "Every element serves the time to the first word, and the small corpus doesn't need a search system.",
+    "ok": 1
+   },
+   {
+    "t": "The most capable model at high effort, because visitors expect the highest possible quality",
+    "w": "Long reasoning would miss the one-second target for questions that are fairly simple."
+   },
+   {
+    "t": "A research agent that searches the web for each question and then compares several sources",
+    "w": "Several tool calls take far too long, and the content is already available."
+   },
+   {
+    "t": "A nightly batch that prepares answers to every question that visitors could possibly ask",
+    "w": "Open questions can't be listed in advance."
+   }
+  ],
+  "id": "architect-2-7"
+ },
+ {
+  "d": 7,
+  "q": [
+   [
+    "p",
+    "A company introduces Claude Code to 200 developers. After a month, some teams are very successful and others hardly use it. What is the best next step?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Find out what the successful teams do, and share their setups and examples",
+    "w": "Working practices from the company's own teams are the most convincing help.",
+    "ok": 1
+   },
+   {
+    "t": "Require every developer to send at least 20 prompts a day",
+    "w": "This creates activity, not benefit."
+   },
+   {
+    "t": "Give all teams the same two-hour training that the vendor offers for beginners",
+    "w": "Training can help, but it doesn't use what already works in this company."
+   },
+   {
+    "t": "Wait another year, because habits change by themselves",
+    "w": "The potential would remain unused."
+   }
+  ],
+  "id": "architect-2-66"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "An assistant for employees is to be connected to the internet. The security team fears that confidential text could be sent out in search queries. Which TWO controls reduce this risk?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Check outgoing queries for confidential content and block them if it is found",
+    "w": "The control acts at the point where data would leave.",
+    "ok": 1
+   },
+   {
+    "t": "Separate tasks with confidential data from tasks with internet access",
+    "w": "Without confidential data in the context, nothing can leak.",
+    "ok": 1
+   },
+   {
+    "t": "Allow internet access only during office hours",
+    "w": "The risk is the same at any time."
+   },
+   {
+    "t": "Tell the agent in its prompt never to include confidential text in search queries",
+    "w": "This is guidance that a manipulated page or a mistake can defeat."
+   },
+   {
+    "t": "Use shorter answers so that less text is shown",
+    "w": "The risk is in the queries, not in the answers."
+   }
+  ],
+  "id": "architect-2-56"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A company wants Claude to work with its CRM, for which the vendor already offers a well-maintained remote MCP server with OAuth. What should the architect check before using it?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Which tools, data and scopes it exposes, and how it is updated and logged",
+    "w": "A ready-made server saves work, but its access and its operation must be assessed.",
+    "ok": 1
+   },
+   {
+    "t": "Whether it was written in the same programming language as the company's own application",
+    "w": "The protocol separates client and server, so the language doesn't matter."
+   },
+   {
+    "t": "Whether it can be started as a local process on each employee's computer without a login",
+    "w": "A remote server is the right form for many users."
+   },
+   {
+    "t": "Whether all its tools can be enabled at once, so that no function is missing",
+    "w": "Enabling everything contradicts least privilege and adds unneeded definitions."
+   }
+  ],
+  "id": "architect-2-25"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A company runs the same assistant in its own app and through a cloud provider's platform. After a new API feature was adopted, the version on the cloud platform fails. What should the architect have planned for?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Differences in feature availability, with a fallback for each feature",
+    "w": "New features don't reach every platform at the same time.",
+    "ok": 1
+   },
+   {
+    "t": "A separate prompt for each platform, because the same model behaves differently there",
+    "w": "The failure comes from an unsupported feature, not from the wording of the prompt."
+   },
+   {
+    "t": "A larger number of retries on the cloud platform",
+    "w": "A feature that isn't supported will also fail on the next attempt."
+   },
+   {
+    "t": "A rule to use only features that are older than five years",
+    "w": "This is needlessly strict and gives up real benefits."
+   }
+  ],
+  "id": "architect-2-37"
+ },
+ {
+  "d": 5,
+  "q": [
+   [
+    "p",
+    "An online shop's assistant can be asked anything. In a workshop, the team lists possible misuse. Which finding needs a technical control and not just a line in the prompt?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "It can create discount codes through a tool, without any upper limit",
+    "w": "An action with financial effect needs a limit in code that can't be talked away.",
+    "ok": 1
+   },
+   {
+    "t": "It sometimes answers questions about the weather or other topics outside the shop",
+    "w": "This is outside the topic, but causes little harm."
+   },
+   {
+    "t": "It occasionally uses a more casual tone than the shop's style guide allows",
+    "w": "This is a question of style."
+   },
+   {
+    "t": "It recommends a competitor's product when customers ask for one directly",
+    "w": "This is a business question that guidance in the prompt can handle."
+   }
+  ],
+  "id": "architect-2-51"
+ },
+ {
+  "d": 3,
+  "q": [
+   [
+    "p",
+    "A document service must accept PDFs, scanned images and spreadsheets from customers. What is the best structure for the intake?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Detect the type, convert and validate each file, and report failures clearly",
+    "w": "Each format has its own needs, and checks at the start prevent silent errors later.",
+    "ok": 1
+   },
+   {
+    "t": "Convert everything to plain text with one tool, and skip files that produce errors during conversion",
+    "w": "Scans and tables lose content, and customers don't learn about missing files."
+   },
+   {
+    "t": "Send the raw bytes of each file as text in the prompt and let the model find out the format",
+    "w": "The model can't read a binary format as text."
+   },
+   {
+    "t": "Accept only PDFs, because models can't process other formats",
+    "w": "Images can be processed, and spreadsheets can be converted."
+   }
+  ],
+  "id": "architect-2-32"
+ },
+ {
+  "d": 6,
+  "q": [
+   [
+    "p",
+    "In a status meeting, managers ask whether the assistant is \"good\". The team has a page with 25 metrics. Which TWO pieces of information should come first?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "The result for the agreed business goal, compared with the starting point",
+    "w": "This answers the question of benefit.",
+    "ok": 1
+   },
+   {
+    "t": "The most important open risk, and the decision that is needed",
+    "w": "Managers need to know where they have to act.",
+    "ok": 1
+   },
+   {
+    "t": "The average number of tokens per request over the last 30 days",
+    "w": "This is a detail for the team."
+   },
+   {
+    "t": "A list of all changes to the prompt since the beginning",
+    "w": "This doesn't show an effect."
+   },
+   {
+    "t": "The technical names of the models that were tested",
+    "w": "They don't help to answer the question."
+   }
+  ],
+  "id": "architect-2-65"
+ },
+ {
+  "d": 1,
+  "q": [
+   [
+    "p",
+    "An architect reviews a design in which one agent plans a marketing campaign, writes the copy, checks it against legal rules and publishes it. The legal check often approves copy that the same agent wrote. What is the best structural change?"
+   ]
+  ],
+  "o": [
+   {
+    "t": "Give the legal check to a separate reviewer with its own context and criteria",
+    "w": "A fresh context isn't invested in the draft, and explicit criteria make the check meaningful.",
+    "ok": 1
+   },
+   {
+    "t": "Ask the agent to check its own copy a second time against a written list of the legal rules",
+    "w": "The second check carries the same reasoning and the same blind spots."
+   },
+   {
+    "t": "Move the legal rules to the beginning of the agent's system prompt",
+    "w": "Position may help a little, but the agent still judges its own work."
+   },
+   {
+    "t": "Let the agent publish first and correct the copy if legal complains afterwards",
+    "w": "Published claims can cause harm before anyone reacts."
+   }
+  ],
+  "id": "architect-2-2"
+ }
+]

@@ -1,0 +1,504 @@
+@1
+A telecom provider's agent resolves network faults. It must act within a two-minute window, use seven internal systems, and stop for approval before any change that affects more than 1,000 customers. Where should the 1,000-customer rule live?
++ In the change tool's code, which computes the impact and requests approval || The tool knows the real scope of a change and can hold it back every time.
+- In the agent's system prompt, with an example of a change that needs approval || The agent may misjudge the number of customers or skip the step.
+- In a report that lists large changes for the network team on the next morning || The change has already taken effect by then.
+- In a second agent that reads the conversation and objects if a change looks large || This is a judgment by a model, when the number can simply be computed.
+
+@1
+An architect breaks down a tender-writing process: collect requirements, find matching references, write sections, check completeness, decide on the price. Which step should stay with a person, and why?
++ The price, because it commits the business and is hard to correct || The decision binds the company, and Claude can prepare figures and scenarios for it.
+- The completeness check, because models can't compare a list of requirements with a text || They can do this well, and the result is easy to verify.
+- The collection of requirements, because tender documents are often longer than 50 pages || Length isn't an obstacle, and extracted requirements can be checked against the source.
+- The search for references, because only people know which projects were successful || This information can be stored with the references and searched.
+
+@1
+A lead agent sends work to five subagents. The final reports often contain the same three facts five times, while other areas are missing. What is the most likely cause?
++ The assignments overlap, because no subagent was told what the others cover || Clear, separate scopes prevent duplicates and gaps.
+- The subagents share one context window, so they all read the same facts || Each subagent has its own context.
+- The lead agent uses a model that is weaker than the one used by the subagents || A weak lead can cause problems, but this pattern points to unclear assignments.
+- The number of subagents is too small to cover all areas of the topic || More subagents with the same vague assignment produce more duplicates.
+
+@1
+A publisher uses this process for each article: outline, draft, fact check, final edit. Editors want to approve the outline before anything else happens. Approval can take a day. Which design fits?
++ A workflow that saves its state after the outline and resumes when the approval arrives || The process can wait for any time without holding a connection or losing work.
+- An agent that waits in a loop and asks every minute whether the approval has arrived || This wastes calls for a whole day and is lost if the process restarts.
+- A workflow that writes the full draft first and discards it if the outline is rejected || Rejected outlines would waste most of the cost.
+- An agent that decides by itself whether an outline is good enough to skip the approval || The editors asked for the approval, so it isn't the agent's choice.
+
+@1
+Compare the monthly cost of two designs for 100,000 requests. Design A uses a large model for all requests at $0.03 each. Design B sends every request to a small model at $0.002, and 20% of them then also go to the large model. What does Design B cost, and what does it save?
++ $800, a saving of $2,200 || Small model: $200. Large model: 20,000 × $0.03 = $600. Design A costs $3,000.
+- $600, a saving of $2,400 || This leaves out the $200 for the small model, which sees every request.
+- $760, a saving of $2,240 || This charges the small model for only 80% of the requests, but all of them pass through it.
+- $2,600, a saving of $400 || This applies the large model's price to 80% of the requests instead of 20%.
+
+@1
+A charity wants an assistant for its website. It has one part-time developer, about 40 questions a day and public content of 25 pages. Three proposals are on the table. Which one should the architect support?
++ One model call with the 25 pages in the prompt and a simple web form || It meets the need, and one part-time person can maintain it.
+- A search system with a vector database, so that the solution can grow to millions of pages || There is no sign of such growth, and it adds parts that need care.
+- A platform with one agent for each topic area and an orchestrator that coordinates them || This is far more than 40 simple questions a day require.
+- A fine-tuned model that knows the content of the 25 pages by heart || Each change to a page would need new training, and answers couldn't cite the page.
+
+@1
+An agent for contract negotiations is to suggest changes and, if the other side agrees, sign. The managing director wants "full automation". What is the best counterproposal?
++ The agent drafts and explains changes, and an authorized person signs || The time-consuming part is automated, while the binding act stays with a responsible person.
+- The agent signs all contracts, and a lawyer reviews a sample every quarter || Errors would be found when the contracts are already binding.
+- The agent signs only if it is at least 95% sure that the contract is favorable || The agent's own certainty isn't a reliable basis for a legal commitment.
+- The project is dropped, because contracts are too sensitive for any use of AI || Drafting and comparing are useful and carry a manageable risk.
+
+@1
+A system for medical literature must work through 4,000 new papers a week and extract the same 20 facts from each. Which processing design is most suitable?
++ One independent, identical extraction per paper as a batch, with checks in code || The papers don't depend on each other, so the work can run in parallel at a lower price.
+- One agent that reads all the papers one after another in a single long session || The context would fill up, and an error would affect everything that follows.
+- One request that contains all 4,000 papers and returns a single large table || This exceeds the context window and the output limit.
+- A group of agents that discuss each paper until they agree on the 20 facts || Discussion costs a lot and adds little for a clearly defined extraction.
+
+@1
+An architecture uses Claude to turn natural language into filter settings for a product search. The filters are then applied by the existing search engine. A reviewer asks why Claude doesn't pick the products itself. What is the best justification?
++ The engine applies filters exactly and quickly over the whole catalog || Claude does the interpretation, and the engine does what it does best.
+- Claude isn't able to compare the properties of two products || It can. The reasons are scale, speed and exactness.
+- Users trust search engines more than they trust language models || This is a guess and not an architectural reason.
+- The approach avoids the need to test the system with real queries || The translation into filters still needs an evaluation.
+
+@1
+A company runs an agent on its own servers because of strict network rules. After six months, the team spends most of its time on sandboxing, session recovery and scaling. The rules have since been relaxed. What should the architect do?
++ Compare a managed runtime with the current one on cost, control and data terms || The original reason has changed, so the decision should be examined again on facts.
+- Keep the present solution, because a decision that was made once should remain stable || Decisions should be reviewed when their conditions change.
+- Move to a managed runtime at once, because hosted solutions are always cheaper || This may be true, but it must be checked against requirements and terms.
+- Reduce the number of users until the effort for operation is acceptable again || This solves the problem at the expense of the benefit.
+
+@1
+Which TWO observations suggest that a single agent has become too broad and should be divided?
++ Tools for one area are regularly chosen in tasks from another area || The tool sets interfere with each other, and separate agents would each have a clear choice.
++ Improving the instructions for one area makes results in another area worse || Separate prompts allow independent changes.
+- The agent sometimes needs more than ten turns to complete a difficult task || Many turns can be appropriate for a difficult task.
+- The agent's answers are written in the same style in every area || A consistent style is usually wanted.
+- The agent runs on the most capable model that is available to the company || The choice of model doesn't show whether the scope is too broad.
+
+@1
+An airline wants to use Claude for rebooking after cancellations. Peak load is 50 times the normal load and comes without warning. Which question about the architecture is the most critical?
++ What happens when rate limits are reached, and which requests go first || The system is needed most at the peak, so limits, queues and priorities decide its value.
+- Which model writes the friendliest messages to passengers who are annoyed || Tone matters, but only if the system works during the peak.
+- How the average cost per rebooking on a normal day can be reduced further || Normal days aren't the critical case for this system.
+- Whether passengers prefer a chat window or a form for choosing their new flight || This shapes the experience, but it matters only if the system works during the peak.
+
+@1
+A team has built an agent that updates product data. It works in tests with 10 products. Before it runs over 60,000 products, what is the most important addition to the design?
++ A dry run with a list of changes, and a way to undo each batch || Errors become visible before they take effect and can be reversed afterwards.
+- A longer system prompt that covers every possible type of product in detail || This may help, but there will still be errors at this scale.
+- A test with another 10 products that were chosen from a different category || Ten more products still say little about 60,000, and wrong changes could not be reversed.
+- A more capable model, so that no errors are to be expected any more || No model is free of errors over 60,000 changes.
+
+@2
+A company compares three models on its own test set. The results are:
+| Model    Quality   Cost/request   p95 latency
+| Small    88%       $0.001         1.1 s
+| Medium   94%       $0.006         2.4 s
+| Large    95%       $0.020         5.8 s
+The requirements are at least 92% quality and a p95 latency under 3 seconds. Which model should be chosen?
++ Medium || It is the only one that meets both requirements.
+- Small, because it is cheapest and prompt changes will surely close the gap || The gap might be closed, but today the model fails the quality requirement.
+- Large, because the highest quality has the greatest value for customers || It clearly misses the latency requirement.
+- Small for all requests, with Large as a second check || Quality might rise, but the added check breaks the latency limit.
+
+@2
+An assistant for tax questions should always name the tax year its answer refers to. It forgets this in 15% of cases. The system prompt says: "Mention the tax year if relevant." What should be changed first?
++ Say that every answer must name the tax year, and explain why || "If relevant" leaves the decision to the model. The rule must say what is really wanted.
+- Move the sentence to the end of the system prompt and repeat it three times || The unclear condition would remain, only more often.
+- Use a more capable model, because it will judge the relevance better || The requirement is "always", so there is nothing to judge.
+- Add the tax year to the answer in code, using the current calendar year || The answer may refer to another year.
+
+@2
+An application sends requests in this order: tools, system prompt, a 30-page guideline, conversation. The guideline changes once a day, while tools and system prompt almost never change. How should cache breakpoints be placed?
++ One after the system prompt, one after the guideline and one in the conversation || Each stable section can then be reused as long as nothing before it changes.
+- Only one at the very beginning, before the tools, so that everything after it is cached || A breakpoint caches what comes before it, not what follows.
+- Only one after the conversation, because it covers all the content before it || When the guideline changes, nothing earlier would have its own entry to fall back on.
+- None, because content that changes every day can't be cached || Within a day the guideline is the same for all requests.
+
+@2
+A team has an agent whose context reaches its limit after about three hours. It considers compaction, a memory file and subagents. Which description of their roles is right?
++ Compaction shortens the history, a file keeps facts safe, subagents keep reading separate || The three complement each other and solve different parts of the problem.
+- All three do the same, so the team should choose the cheapest one and leave out the others || They have different effects, and long-running agents often use several.
+- Compaction keeps every detail of the history, so a memory file is only needed for backups || A summary loses detail, which is why important facts need their own place.
+- Subagents enlarge the main agent's context window by the size of their own windows || The main agent's window stays the same. It receives only the results.
+
+@2
+A prompt for product descriptions was written for an older model. It contains "THINK VERY CAREFULLY", many warnings in capitals and a request to repeat the task before starting. With a newer model the texts have become stiff and long. What should be done?
++ Remove instructions that made up for old weaknesses, and compare the results || Newer models follow instructions more closely, so old emphasis can now be too strong.
+- Add an instruction that the model should ignore the warnings in capitals || Contradictory instructions make the prompt harder to follow.
+- Go back to the older model, because the prompt was tuned for it || This only postpones the change until the older model is retired.
+- Reduce the maximum output length until the texts are short enough || Texts would be cut off, and the style would remain stiff.
+
+@2
+An assistant is supposed to ask a question when a request is unclear. It now asks a question in 70% of all cases, and users are annoyed. Which instruction would improve this most?
++ "Ask only if different readings would change the result; else state your assumption" || This gives a clear test for when a question is worth the user's time.
+- "Never ask questions, because users don't like to be interrupted in their work" || Serious misunderstandings would then go unnoticed.
+- "Ask at most one question for every three requests that you receive" || A quota has no connection with whether a question is needed.
+- "Ask questions in a friendlier tone, and explain to the user why each answer is needed" || The number of unnecessary questions would stay the same.
+
+@2
+A data team wants to give a model a table with 200,000 rows so that it can calculate averages by region. What is the best advice?
++ Let the model write a query or code that does the calculation || Code calculates exactly over any number of rows, and the model needs only the schema and the result.
+- Send the table in several parts and let the model add up the partial results || Errors can occur in each part, and the approach is expensive.
+- Send only the first 1,000 rows, because averages change little after that || The rows may be sorted, so the start may not be typical.
+- Choose a model with a larger context window so that the whole table fits || Even then, exact calculation over many rows isn't a strength of language models.
+
+@2
+A company has a prompt that works well for one product line. It wants to use it for nine others that differ in tone, terms and legal notes. Which approach scales best?
++ A shared template with separate, versioned settings for each product line || Common improvements reach all lines, and differences stay clear and testable.
+- Nine copies of the prompt that each product team then changes on its own || Improvements would have to be made ten times, and the copies would drift apart.
+- One prompt with the rules of all ten lines, from which the model picks the right ones || The rules can interfere, and each request carries nine unneeded sets.
+- One general prompt without special rules, so that all lines sound the same || The lines need different terms and legal notes.
+
+@2
+Which TWO statements about adaptive thinking and effort help an architect to plan costs correctly?
++ Thinking tokens are billed as output, even if their text isn't shown || The display setting doesn't change what is billed.
++ A higher effort setting usually increases both latency and token use || It is a trade-off that should be set for each type of task.
+- Thinking is free of charge as long as the final answer stays short || The length of the visible answer doesn't determine the cost of thinking.
+- The effort setting limits the number of input tokens in a request || It influences how much the model thinks and does, not the size of the input.
+- With high effort, evaluations are no longer needed, since the model checks itself || Quality still has to be measured.
+
+@3
+An assistant offers a tool that sends messages to customers. During a test, it sent 200 messages because a loop didn't end. What should the integration include?
++ A limit per time period in the tool, and an alert when it is reached || The limit stops the damage at the point of action, whatever caused the loop.
+- A sentence in the tool's description that it should be used sparingly || This is guidance and doesn't stop a loop.
+- A daily report that shows how many messages have been sent || The 200 messages would already have been sent.
+- A test environment in which the tool is never allowed to send anything || This is useful for tests, but doesn't protect production.
+
+@3
+A company's assistant reads customer data through the CRM, and the CRM's audit log shows only "ai-service" for every access. The data protection officer objects. What needs to change?
++ Access on behalf of the signed-in user, logged with both identities || It then becomes clear who saw which data, and the user's own rights apply.
+- The account should be renamed so that the log shows which department uses it || Individual persons still couldn't be identified.
+- The assistant should write its own log in which it notes who asked a question || The model may forget it, and the CRM's rights would still not be those of the user.
+- The CRM's audit log should be switched off for the assistant's account || This removes the evidence instead of improving it.
+
+@3
+A search over legal texts returns 20 passages. The right one is almost always among them, but usually in places 8 to 15. The prompt has room for five passages. What is the most suitable improvement?
++ Rerank the 20 passages by relevance and pass on the best five || The first search finds the right text, and reranking brings it to the front.
+- Pass on passages 8 to 15 and leave out the first seven || The position varies, so this would lose the right passage in other cases.
+- Rebuild the index with smaller passages so that all 20 fit into the prompt || This may help with space, but less context per passage can make legal texts unclear.
+- Ask the model to search again if the five passages don't contain the answer || This adds a second search that would return the same order.
+
+@3
+An agent needs a customer's order history. The tool returns up to 5,000 orders in one response. Large customers cause errors because the context is exceeded. Which tool design is best?
++ Filters and pages with a sensible default size, and a note on how to get more || The agent gets what it needs and can ask for more if necessary.
+- A fixed limit of 100 orders, without any indication that there are more || The agent would take incomplete data for complete data.
+- An automatic summary of all orders by a second model before each response || This adds cost and delay to every call, and details are lost.
+- A separate tool for large customers, with a description of how to recognize them || The agent can't know the size in advance, and the limit would only move.
+
+@3
+Company A's agent is to work with company B's agent to arrange delivery dates. Each company wants to keep its own system, rules and data private. Which form of integration fits?
++ An agent-to-agent handoff with an agreed format and limited data || Each side stays independent and shares only what the contract defines.
+- A shared system prompt that both companies can edit at any time || Neither side would control its own rules any more.
+- Direct access for company A's agent to company B's planning database || This reveals internal data and ties the systems closely together.
+- One common agent that knows the internal rules of both companies || Private rules and data of both sides would meet in one context.
+
+@3
+An application uses a fallback: if the main model is overloaded, it switches to a second one. In a real incident, the switch happened, but all the answers had the wrong format. What was missing?
++ Regular tests of the fallback path with the same evaluation set || A fallback that isn't tested is only an assumption.
+- A third model that takes over if the second one produces the wrong format || Without tests, the third would be just as uncertain.
+- A longer waiting time before the switch, so that it happens less often || The incident would last longer for users, and the format error would remain.
+- A message to users that the format may be different during incidents || The systems that read the format would still fail.
+
+@3
+An event-driven system starts an agent for each new support ticket. When 3,000 tickets arrive at once after an outage, many runs fail. Which element should be added?
++ A queue with a limited number of parallel runs and repeated attempts || The load is spread over time, and no ticket is lost.
+- A larger server, so that all 3,000 runs can start at the same moment || The limits are on API requests and connected systems, not only on the server.
+- A rule that ignores all tickets which arrive within the same minute || Customers with real problems would get no answer.
+- A prompt that tells each agent to work faster when many tickets arrive || A prompt has no influence on limits.
+
+@3
+A knowledge base contains contradictory articles: an old one says "14 days", a new one "30 days". The assistant cites sometimes one and sometimes the other. What is the best long-term solution?
++ Owners and expiry dates for articles, with outdated ones removed || The contradiction is in the content, so the content has to be maintained.
+- An instruction to always give the larger number, because this pleases customers || The larger number isn't always the right one.
+- An instruction to mention both numbers and let the customer choose || The customer needs a binding statement.
+- A second search in a different index that contains the same articles || The same contradiction would be found again.
+
+@3
+A manufacturer connects an assistant to machine controls. Reading sensor data should be possible at any time, but changing settings only during maintenance. How should this be implemented?
++ Separate tools, with the control system refusing changes outside maintenance || The condition is checked by the system that knows the machine's state.
+- One tool for both, with the times for maintenance listed in its description || The model could make a change at the wrong time.
+- One tool for both, which asks the model to confirm that maintenance is under way || The model would confirm something it doesn't know.
+- Separate tools, with a prompt that says when each of them may be used || This is better organized, but still not enforced.
+
+@3
+An MCP server from an unknown developer offers exactly the functions a team needs. What is the biggest risk if it is connected without review?
++ It can run code or return manipulated text with the access it was given || A server is part of the trusted environment, so its origin, code and rights must be checked.
+- It may have been written for an older version of the same programming language || This is a question of maintenance, not the main risk.
+- Its tools may have names that don't follow the team's naming rules || This is annoying, but harmless.
+- It may answer more slowly than a server the team has written itself || Speed can be measured and isn't a security risk.
+
+@3
+The time for a request breaks down like this:
+| authentication      80 ms
+| 4 lookups in turn   4 x 900 ms
+| model, first token  700 ms
+The four lookups don't depend on each other. What brings the greatest gain?
++ Running the four lookups at the same time || This cuts about 2.7 seconds, since only the slowest lookup counts.
+- Using a model that produces its first token twice as fast || This saves about 350 ms.
+- Keeping users signed in longer, so that authentication is needed less often || This saves at most 80 ms.
+- Streaming the answer, so that users can read the first words earlier || The first token still has to wait for the lookups.
+
+@3
+A company wants to know why its assistant's costs vary so much between customers. The provider's bill shows only the total. What should be added to the integration?
++ Usage data from each response, stored with customer, feature and version || Token counts come with each response and can be assigned to the cause.
+- A separate contract with the provider for each of the company's customers || This is a large effort for information that is already available.
+- An estimate that divides the total by the number of customers || This hides exactly the differences that need to be explained.
+- A limit that is the same for all customers, so that costs no longer vary || This cuts costs without explaining them and may hurt important customers.
+
+@3
+A retrieval system is to cover 300 manuals for different machine models. Users often receive instructions for a similar but wrong machine. Which TWO changes help the most?
++ Store the machine model as metadata and filter the search by it || The search then considers only the right manuals.
++ Ask for the machine model if it is missing from the question || Without it, the right manual can't be determined.
+- Return more passages, so that the right machine is more likely to be among them || More similar instructions increase the confusion.
+- Remove the names of the machines from the manuals to make them more general || The only way to tell them apart would be lost.
+- Use a model with a higher effort setting to find the differences in the text || Without the machine model in the question, thinking longer doesn't help.
+
+@3
+An application stores API responses in a cache of its own for 24 hours, using the user's question as the key. After a while, users see answers that contain other users' order details. What is the mistake?
++ The key leaves out the user, although the answers depend on the user || Personalized answers must not be shared between users.
+- The storage period is too long and should be reduced to one hour || Wrong assignments would then occur for one hour instead of 24.
+- Prompt caching on the API mixes up requests from different users || Prompt caching reuses identical input. It doesn't return answers to other users.
+- The model remembers earlier users and includes their data in new answers || Separate requests have no memory of each other.
+
+@3
+A new assistant is to replace an old search page. The operations team wants to reduce the risk at launch. Which plan is best?
++ Start with a small share of users, and keep a quick way back || Problems affect few users and can be corrected quickly.
+- Switch all users at night, when only a few people are using the system || The next morning everyone would be affected by any problem.
+- Keep both systems forever and explain the differences on a help page || This doubles the effort without a decision.
+- Launch it for all users and collect complaints for the first three months || All users would carry the risk of undiscovered errors.
+
+@4
+An assistant for customer emails is rated by a judge on five criteria. "Factually correct" is rated by the judge without access to the customer's data. What is wrong with this?
++ The judge can't recognize false facts and rates how plausible the text sounds || A judge needs the reference or the source data to judge correctness.
+- Five criteria are too many for one judge, so four of them should be removed || Several criteria are possible, especially if each is rated separately.
+- A judge should give only a single overall score, so that results are comparable || Separate criteria are more informative.
+- The judge should be the same model that wrote the emails, to be fair || This would add a bias and still give no access to the facts.
+
+@4
+A test set was used 50 times in three months to improve a prompt. The score rose from 78% to 97%, but feedback from users hardly changed. What has probably happened?
++ The prompt was fitted to these cases; unseen ones are needed || Repeated tuning on the same cases measures how well they are known, not general quality.
+- The users haven't noticed the improvement yet and need more time || Three months are enough to notice such a large difference.
+- The test set is too difficult and should be made easier || The high score shows the opposite.
+- The model has saved the test cases and now recalls the answers || Requests don't change the model. The prompt has been adapted.
+
+@4
+An agent's success rate is 90% per step. A typical task has eight steps, and an error in any step makes the task fail. What success rate should be expected for the whole task, and what follows from it?
++ About 43%, so errors must be detected and corrected along the way || 0.9 to the power of 8 is about 0.43. Checks and recovery matter more than small gains per step.
+- About 90%, because the average over all steps stays the same || Errors add up when each step has to succeed.
+- About 72%, because 10% is lost in total for every two steps || The probabilities have to be multiplied, not subtracted.
+- About 10%, so agents aren't suitable for tasks with several steps || The calculation is wrong, and recovery can raise the rate considerably.
+
+@4
+A system's answers are good, but one customer group receives noticeably worse ones. The group makes up 4% of users. The overall score is 93%. How should the evaluation be extended?
++ Report scores by group and set a minimum value for each || A small group hardly affects the average, so it needs its own figure.
+- Give the group a weight of 4%, so that the score reflects reality || This is what the average does already.
+- Remove the group from the evaluation, because its share is too small || The problem would become invisible.
+- Raise the target for the overall score from 93% to 95% || This can be reached without helping the group.
+
+@4
+Before a launch, a team wants to find out how the assistant deals with angry, confused or malicious users. Real conversations don't exist yet. What is a good approach?
++ Simulate users with different aims, and have people check a sample || Simulations cover difficult behavior early, and people make sure that they are realistic.
+- Wait for the launch, because simulated users never behave like real ones || Known risks would then be tested on real customers.
+- Test only friendly users, because they will be the majority || Difficult conversations cause the greatest damage.
+- Let the developers talk to the assistant for an afternoon and note everything unusual || This is a start, but covers only a few kinds of behavior.
+
+@4
+An error analysis of 100 failed answers shows: 55 with missing documents in the search, 25 with wrong use of the documents, 12 with a wrong format, 8 others. The team has time for one improvement. What should it work on?
++ The search, because it causes the largest share of the errors || The distribution shows where one improvement has the most effect.
+- The format, because it is the easiest to fix and success is visible quickly || At most 12 of 100 errors would disappear.
+- The model, because a stronger one would solve all four kinds at once || It can't use documents that weren't found.
+- The 8 others, because unknown errors are the most dangerous || They are few, and there is no sign that they are especially serious.
+
+@4
+An online evaluation shows that users click "helpful" on 88% of answers. Only 3% of users click at all. How should the figure be interpreted?
++ With caution, because those who click may not be typical of all users || A small self-selected group can differ greatly from the rest.
+- As proof that 88% of all users are satisfied with the assistant || The other 97% haven't given an opinion.
+- As worthless, so the button should be removed from the page || As a trend and a source of examples, the feedback is still useful.
+- As too low, because satisfied users never click on such buttons || This is a guess without evidence.
+
+@4
+A model change is tested by comparing the old and new answers on the same 300 cases. In 280 cases the quality is the same, 5 are better and 15 are worse. What should be done before a decision?
++ Look for a pattern in the 15 cases and judge how serious they are || A few serious or related errors can matter more than the overall balance.
+- Accept the change, because the quality is the same or better in 95% of the cases || The changed cases tend towards a decline.
+- Repeat the test until the number of worse cases falls below five || Repeating until the result fits isn't an honest test.
+- Remove the 15 cases, because they are too difficult for the new model || They may represent real customers.
+
+@4
+The cost of an agent is measured per request. After an optimization, each request costs 30% less, but the monthly bill rises. What explains this best?
++ The agent now needs more requests to finish a task || Cost has to be measured per completed task, not per request.
+- The provider has raised its prices without telling its customers || This is unlikely and could be seen in the price list.
+- Cheaper requests are billed with a delay of several months || There is no such rule.
+- The measurement per request can't be correct if the bill rises || Both can be true at the same time.
+
+@4
+A team wants to test whether its assistant admits when it doesn't know something. How should this be tested?
++ With questions whose answers aren't in the sources || Only questions without an answer in the sources show this behavior.
+- With the most difficult questions from the existing test set || Difficult questions can still have an answer in the sources.
+- By asking the assistant how often it is unsure || A statement about itself isn't a measurement.
+- By counting how often its answers contain a source and how often they contain none || This shows how it cites, but not whether it admits a gap when there is no source.
+
+@4
+A pipeline has these measured values: search finds the right document in 95% of cases, and the answer is right in 90% of the cases in which the document was found. Roughly how many answers are right overall, if missing documents always lead to wrong answers?
++ About 86% || 0.95 × 0.90 = 0.855.
+- About 90%, because the last step determines the result || Errors in the search aren't included in this figure.
+- About 92.5%, the average of the two values || The steps build on each other, so the values are multiplied.
+- About 95%, because the search determines the upper limit || This is the limit, but the second step also causes errors.
+
+@4
+Which TWO signs point to a problem in the application's code and not in the model?
++ The raw API response is right, but the text shown to the user is wrong || The error arises after the response.
++ The error occurs in exactly those requests that take longer than 30 seconds || A fixed time limit points to a timeout in the code or in the network.
+- The error occurs in different wordings of the same type of question || This suggests a weakness in understanding or in the prompt.
+- The answer contains a fact that doesn't appear in any source || This is typical of a hallucination.
+- The answer ignores an instruction that is at the end of a long prompt || This concerns how the model follows the prompt.
+
+@5
+A recruiting tool may not take age into account. The team has removed the date of birth from the data. Which risk remains?
++ Other details, such as the graduation year, can reveal the age || Indirect features can stand in for a protected one, so results have to be tested.
+- None, because the model can't use information that it doesn't receive || It still receives related information.
+- The model could look up the date of birth in its training data || For private persons this is very unlikely and not the main risk.
+- Applicants could state a wrong age when they are asked for it || Age is no longer asked for.
+
+@5
+An agent processes documents from external suppliers and has access to the internal ordering system. Which rule for dealing with the documents is the most important?
++ Text in documents is data and must never trigger actions on its own || This separates untrusted content from instructions, and is then backed by controls on the tools.
+- Documents from suppliers that have been known for years can be trusted completely || Their accounts can also be taken over.
+- Documents may be processed only if they are shorter than ten pages || An injected instruction needs just one sentence.
+- Documents must be translated into English before they are processed || A translation carries the instruction along.
+
+@5
+A company's AI policy requires a "human in the loop" for all decisions. In practice, employees see a list of 400 decisions a day and confirm them with one click. What is the main criticism?
++ The check exists only on paper, because nobody can examine 400 cases || Effective oversight needs time, information and the authority to disagree.
+- The policy is too strict, because no AI decision needs human oversight || Some decisions do need it, and for those it has to work.
+- One click isn't enough; a written reason for each decision would make the check effective || With 400 cases a day, the reasons would soon become standard phrases.
+- The list should be sorted alphabetically so that employees work faster || This speeds up the clicking, not the checking.
+
+@5
+An assistant for children's homework must not collect personal data. A child writes: "I'm Ana, 9 years old, and I live at 12 Pine Street." How should the system react?
++ Don't store the details, help with the homework, and advise against sharing || Protection and benefit are combined, and the child learns something.
+- Store the details in an encrypted form, so that parents can be informed in an emergency || This is exactly the collection that is forbidden.
+- End the conversation at once without giving an explanation || The child doesn't understand why and gets no help.
+- Ask for the parents' phone number in order to get their consent || This collects even more data.
+
+@5
+A guardrail blocks 2% of all requests. A check shows that 70% of the blocked requests were harmless. What should be done?
++ Refine it, and track wrong blocks as well as harmful misses || Both kinds of error have a cost and must be balanced deliberately.
+- Switch it off, because it is wrong more often than it is right || The other 30% of the blocks may prevent serious harm.
+- Leave it as it is, because blocking too much is always the safe choice || Users with legitimate requests are turned away.
+- Block a further 2%, so that more harmful requests are caught as well || Without better precision, more harmless requests would be blocked too.
+
+@5
+A public authority must be able to explain how its assistant works. Which document is the most useful for the public?
++ A plain description of purpose, limits, data and ways to complain || Citizens learn what it does, what it doesn't do and what they can do about errors.
+- The complete source code with all comments by the developers || Hardly anyone can draw conclusions from it.
+- A scientific article about the architecture of large language models || It explains the technology in general, but not this system.
+- The provider's model card with benchmark results and general safety tests || It describes the model, not how this authority uses it.
+
+@5
+An assistant in a bank branch recommends that employees call a customer who may be the victim of fraud. Employees follow the recommendation in 99% of cases, even when it is obviously wrong. What is this effect, and what helps?
++ Automation bias; show uncertainty and train with wrong examples || People need a basis and practice to disagree with a system.
+- Model drift; the model has to be retrained regularly with the employees' latest decisions || The model hasn't changed. Employees follow it even when it is obviously wrong.
+- Prompt injection; the inputs have to be filtered more strictly || There is no sign of manipulated input.
+- Overfitting; the number of recommendations has to be reduced || The term describes a problem in training, not in the use of advice.
+
+@5
+A company must delete a customer's data on request. The assistant's data is in chat logs, a search index and a memory store. What must the architecture be able to do?
++ Find and delete the data in all stores by customer reference || The right to deletion covers every copy, so data must be traceable.
+- Delete the chat logs, because the other stores contain only derived data || Derived data can also be personal.
+- Tell the model that it should no longer mention this customer || The data would still be stored.
+- Block the customer's account so that nobody can see the data || Blocking isn't deletion.
+
+@5
+Which TWO measures reduce the damage if an agent is manipulated despite all precautions?
++ Short-lived credentials with rights only for the current task || They limit what can be done and for how long.
++ A quick way to stop the agent and withdraw its access || Fast reaction ends the damage.
+- A longer system prompt with more warnings about manipulation || This acts before the event and has already failed in this case.
+- A complete log of every action that the agent takes || A log is important for the investigation, but by itself it doesn't stop or limit anything.
+- A regular test of the agent with known attack texts || Tests help to prevent manipulation. Here the question is how to limit the damage when it has happened.
+
+@5
+A risk assessment for a new assistant was carried out before the launch. Since then, it has been given access to payments and is used in two more countries. What follows?
++ It must be repeated, because purpose, abilities and countries have changed || Risks depend on what a system can do and where it is used.
+- Nothing, because the assistant itself is still the same one that was assessed || Its possible effects are now quite different.
+- The assessment should be extended by a page on the data protection law of the two countries || This covers only one part. The access to payments is a new and serious risk.
+- The next assessment is due in the year in which the contract is renewed || The new risks exist now.
+
+@5
+An assistant for insurance advice says at the beginning of each conversation: "I am an AI. My answers may be wrong." Management believes that it is now protected against all claims. What is the best comment?
++ It is useful, but doesn't replace controls and a way to a person || Responsibility for wrong advice doesn't disappear with a general notice.
+- The notice should be longer, so that every possible error is mentioned || Long notices are rarely read and don't prevent errors.
+- The notice should be removed, because it makes customers feel unsure || Transparency about AI is important and often required.
+- The notice should be repeated after each sentence, to be on the safe side || This makes the assistant hard to use and doesn't improve the content.
+
+@6
+A customer complains that the assistant "has become worse", but the team's metrics are unchanged. What is the best first reaction?
++ Ask for specific examples and compare them with the metrics || The metrics may miss exactly what matters to this customer.
+- Send the customer the metrics as proof that nothing has changed || This ends the conversation without clarifying the cause.
+- Go back to the previous version until the customer confirms that the quality is right || Without a known cause, this may bring no improvement.
+- Explain that quality can vary with every language model || This is general and doesn't help the customer.
+
+@6
+A supplier offers the company an assistant with "99.9% accuracy". Which question should the architect ask first?
++ How was this measured, and what counted as correct? || Without the test conditions, the figure means nothing.
+- Can the price be reduced if we sign for three years? || Price comes after the question of whether the promise is true.
+- Can the accuracy also be raised to 99.99%? || The first figure hasn't been proved yet.
+- Which other companies of our size already use the assistant in production? || References are useful, but don't explain the figure.
+
+@6
+A project plan has the phases "build" and "launch". The assistant is to answer questions about products that change every month. What is missing from the plan?
++ Operation: updating content, monitoring and regular evaluation || The effort doesn't end with the launch, especially when content changes.
+- A second build phase, in case the first version isn't finished in time || This is a buffer, not a missing phase.
+- A phase in which the assistant learns the new products by itself || It doesn't learn from use without a process for it.
+- A pilot phase with selected customers before the assistant is offered to everybody || A pilot is sensible, but it doesn't solve who keeps the content current every month.
+
+@6
+An architect has to explain to the board why the assistant should answer 5% of questions with "I'll pass you on to a colleague". The board wants 0%. What is the most convincing argument?
++ Compare the cost of a transfer with the cost of a wrong answer || The decision becomes a business trade-off that the board can judge.
+- Point out that language models never work perfectly for technical reasons || This is true, but doesn't explain why the transfer is right.
+- Promise that the value will fall to 0% with the next version || This can't be guaranteed and misses the point.
+- Show how other companies pass on 10% of their questions || The comparison doesn't prove that 5% is right here.
+
+@6
+An architecture decision is controversial: two experts recommend different solutions, and both have good reasons. The project has to continue. Which TWO steps make sense?
++ Test the most important open assumption with a small, time-limited trial || A trial replaces opinions with evidence.
++ Record the decision with its reasons and the conditions for changing it || The decision remains understandable and can be revised.
+- Implement both solutions completely and choose one after a year || This doubles the cost and delays the decision.
+- Let the expert decide who has been with the company longer || Length of service isn't a technical argument.
+- Postpone the decision until both experts agree || The project has to continue.
+
+@7
+An organization wants all Claude Code sessions to send usage data to its own monitoring system. Developers shouldn't have to set this up. What is the best way?
++ Configure it centrally through managed settings for all devices || The setting applies everywhere and doesn't depend on each developer.
+- Send all developers instructions by email and ask them to follow them || Some will forget it, and new colleagues won't have the email.
+- Add the configuration to the README of the most important repository || A README isn't read by the software.
+- Ask Claude in each session to report its own token use || This is unreliable and costs tokens itself.
+
+@7
+A team has three requirements: Claude must know the build commands in each session, follow a 20-step migration guide when needed, and must never push to the main branch. Which assignment is right?
++ CLAUDE.md for the commands, a Skill for the guide, a hook for the ban || Always-needed facts, occasional procedures and enforced limits each have their own mechanism.
+- CLAUDE.md for all three, so that the team has to maintain only one file || The guide would load every time, and the ban wouldn't be enforced.
+- A Skill for the commands, CLAUDE.md for the guide, a Skill for the ban || Commands may not be loaded, and the ban remains guidance.
+- A hook for the commands, a hook for the guide, CLAUDE.md for the ban || Hooks run fixed actions. The ban is the one that needs enforcement.
+
+@7
+A company fears that developers will paste customer data into AI tools. A complete ban has led to secret use of private accounts. What is the better strategy?
++ An approved tool with clear rules, technical controls and training || A good official way reduces the motive for secret use and makes control possible.
+- A stricter ban with warnings and the threat of dismissal || Secret use would continue, only better hidden.
+- No rules at all, because developers can judge the risks themselves || Customer data needs binding protection.
+- Permission for private accounts, if developers report their use every month || The company has no control over data in private accounts.
+
+@7
+After the introduction of AI-assisted development, the number of pull requests rises by 80%, and the review becomes a bottleneck. What is the best response?
++ Small changes, more automatic tests, and human review where risk is high || Automation takes over the routine, and people concentrate on what matters.
+- No more review for changes that were written with AI support || Errors would reach production without a check.
+- A second group of reviewers who check the pull requests that were written with AI || This adds people without reducing the size or the risk of what they have to check.
+- Review by the same AI session that wrote the code || It shares the assumptions under which the code was written.
+
+@7
+A pilot group reports that Claude Code often uses an outdated internal library. The current one is documented on the intranet. What helps most reliably?
++ Name it in CLAUDE.md, and reject the old one with a check in CI || Guidance leads to the right choice, and the check catches exceptions.
+- Hope that newer models will know the internal library in the future || Internal libraries aren't part of public training data.
+- Ask developers to correct the library by hand in each pull request || This is repeated work that can be avoided.
+- Delete the documentation of the outdated library from the intranet || Existing code still shows the old library as an example.

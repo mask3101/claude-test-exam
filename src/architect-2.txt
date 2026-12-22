@@ -1,0 +1,495 @@
+@1
+A city wants to answer residents' emails about parking permits. About 80% ask one of twelve standard questions, and the rest need research in several systems. Which design gives the best balance of cost and coverage?
++ Classify each email, answer standard types with a prompt, and send the rest to an agent || Routing keeps the frequent cases cheap and predictable, and spends agent cost only where the path is open-ended.
+- Send every email to one research agent with access to all systems, because it can also answer the twelve standard questions || It can, but 80% of the traffic would pay for tool loops and delay that it doesn't need.
+- Answer only the twelve standard questions and return a fixed "please call us" text for all others || One in five residents would get no help, although their questions could be researched.
+- Train staff to write the twelve standard answers faster and leave the whole process as it is || This doesn't use the opportunity and leaves the volume with staff.
+
+@1
+An architect reviews a design in which one agent plans a marketing campaign, writes the copy, checks it against legal rules and publishes it. The legal check often approves copy that the same agent wrote. What is the best structural change?
++ Give the legal check to a separate reviewer with its own context and criteria || A fresh context isn't invested in the draft, and explicit criteria make the check meaningful.
+- Ask the agent to check its own copy a second time against a written list of the legal rules || The second check carries the same reasoning and the same blind spots.
+- Move the legal rules to the beginning of the agent's system prompt || Position may help a little, but the agent still judges its own work.
+- Let the agent publish first and correct the copy if legal complains afterwards || Published claims can cause harm before anyone reacts.
+
+@1
+A logistics company runs a planning agent whose tasks take between 5 and 90 minutes. Web requests in the company's platform end after 60 seconds. How should the agent be connected to the web application?
++ Run it as a background job with stored state, and fetch the result later || Long work has to be separated from the request that starts it, with state that survives a lost connection.
+- Raise the timeout of the web platform to 90 minutes so that each request can wait for its result || Connections held for that long are fragile, and any interruption loses the work.
+- Cut every task into pieces of 60 seconds and start a new agent without history for each piece || Without shared state each piece loses what the earlier ones found.
+- Return a message after 60 seconds that asks the user to start the same task again || The task would never finish, and each attempt costs money.
+
+@1
+Which situation is the strongest argument for using several subagents instead of one agent?
++ The task splits into independent parts with heavy reading and short findings || Parallel work and separate contexts pay off when parts are independent and results are small.
+- The task has many steps, and each step depends closely on the full details of the step before it || Tightly coupled steps lose information at each handoff, so one context is better.
+- The task is short, but the team would like each department to be represented by its own agent || An organization chart isn't a technical reason to split the work.
+- The task must be finished at the lowest possible token cost, whatever the time it takes || Several agents usually use more tokens in total, not fewer.
+
+@1
+A bank's credit memo assistant uses a chain of extract, analyze and write. Errors in extraction are found only by the reader of the final memo. Which addition gives the most value for the least complexity?
++ A check in code after extraction for totals, required fields and plausible ranges || Early checks stop bad data from reaching later steps, and arithmetic is cheap to verify in code.
+- An orchestrator that decides after each step which specialist agent should continue the work on the memo || This adds dynamic behavior, but the wrong figures would still pass through unchecked.
+- A final step in which the model rates its own confidence in the whole memo from 1 to 10 || A self-rating comes late and doesn't show which figure is wrong.
+- A second complete run of the chain, whose memo is delivered together with the first one || The reader would have to compare two memos and still check the numbers.
+
+@1
+A software vendor wants to offer its Claude-based assistant to 300 business customers. Each has its own documents and rules. Which design principle matters most for the shared platform?
++ Separate each customer's data, credentials and rules in the platform's code || Tenant isolation has to hold regardless of what a prompt or a model does.
+- Put the rules of all customers into one prompt, with a heading for each customer's name || Rules can leak between customers, and the prompt grows with each new one.
+- Use one search index for all documents and tell the model to use only the right customer's files || Access control would depend on the model's compliance.
+- Choose the model with the largest context window so that all customers fit into one session || Mixing customers in one session is the problem, not the solution.
+
+@1
+A museum plans an audio guide that answers visitors' spoken questions. Answers must begin within about one second and draw on 200 short object descriptions. Which design is the best match?
++ A fast model with a cached prompt, short answers and streaming output || Every element serves the time to the first word, and the small corpus doesn't need a search system.
+- The most capable model at high effort, because visitors expect the highest possible quality || Long reasoning would miss the one-second target for questions that are fairly simple.
+- A research agent that searches the web for each question and then compares several sources || Several tool calls take far too long, and the content is already available.
+- A nightly batch that prepares answers to every question that visitors could possibly ask || Open questions can't be listed in advance.
+
+@1
+A manufacturer wants to replace a rule-based system that has decided on warranty claims for ten years with 99.5% accuracy. The aim is "to use modern AI". What is the best advice from the architect?
++ Keep the rules for the decision, and use Claude to interpret free-text descriptions || The existing system works. Value lies in the unstructured parts that rules can't handle.
+- Replace the rules step by step with a language model that learns them from ten years of past decisions || This risks a very accurate process for no stated benefit.
+- Run both systems forever and let a third model decide each time they disagree || This multiplies cost and complexity without solving a known problem.
+- Refuse any use of AI, because a rule-based system is always better than a language model || Free text is a real weakness of rules, so there is an opportunity.
+
+@1
+An agent for IT tickets works well but costs $1.40 per ticket. Traces show that 60% of the cost comes from one step in which it reads complete log files of up to 150,000 tokens. Which change should be tested first?
++ Filter the logs in code so that only relevant sections reach the model || The largest cost driver is irrelevant input, which conventional code can remove cheaply.
+- Replace the agent's model with the cheapest one available for all steps of the process || Cost would fall, but so might quality in the steps that already work well.
+- Limit the agent to one tool call per ticket, whatever the ticket is about || Many tickets could no longer be solved, and one log file could still be large.
+- Ask users to write shorter tickets, so that the agent has less text to process || The tickets aren't what makes the input large.
+
+@1
+A design review compares two options for a compliance report: a single prompt, or an evaluator that checks a draft against 15 written criteria and sends it back for revision. Which condition most favors the evaluator loop?
++ The criteria are clear, and drafts measurably improve after feedback || The pattern works when quality can be judged and feedback leads to better drafts.
+- The report must be delivered within two seconds of the user's request || Several rounds of generation would take too long.
+- The reviewers can't agree on what a good report looks like, so a second opinion is needed || Without clear criteria the evaluator has nothing reliable to check.
+- The first draft already meets all 15 criteria in 99% of cases || There would be hardly anything left to improve.
+
+@1
+A retailer wants an assistant that can change delivery addresses. The architect must decide how much autonomy it gets. Which TWO factors should weigh most in this decision?
++ How easily a wrong change can be noticed and undone || Reversible actions with quick detection can be automated more safely.
++ How much harm a wrong or fraudulent change could cause || The possible impact determines how strong the controls must be.
+- How many tokens an address change uses on average || Token use affects cost, not the acceptable level of autonomy.
+- Whether competitors already let their assistants change addresses || Other companies' choices don't change this company's risk.
+- Whether the assistant's replies sound confident to customers || A confident tone says nothing about correctness.
+
+@1
+A team wants to add long-term memory so that a tutoring agent remembers each student's progress for a school year. Which design is most appropriate?
++ Store progress records outside the conversation and load the relevant part per lesson || Durable, selective state scales over a year and can be inspected, corrected and deleted.
+- Keep one conversation per student open for the whole year, with automatic compaction when it gets long || Repeated summaries lose detail over a year, and single facts can't be inspected, corrected or deleted.
+- Fine-tune a separate model for each student at the end of every week of lessons || This is costly and slow, and single facts can't be corrected or removed.
+- Ask the student at the beginning of each lesson to describe everything learned so far || This is unreliable and puts the burden on the student.
+
+@1
+Two architects disagree about a claims assistant. One wants the model to calculate the payout. The other wants the model to extract the facts and code to apply the payout formula. Which position is stronger, and why?
++ The second, because a formula in code is exact, testable and easy to audit || Use the model for interpretation and code for deterministic rules.
+- The first, because modern models calculate correctly in most cases and this saves a component || "Most cases" isn't enough for payments, when code is always exact.
+- The first, because a formula in code can't be changed when the payout rules change || Code can be changed, versioned and tested like any other rule.
+- The second, because language models aren't able to extract facts and calculate in one request || They are able to. The point is reliability and auditability, not ability.
+
+@2
+A company uses the most capable model for a nightly job that extracts order numbers from emails. A small model reaches the same 99.6% accuracy on the test set. What should the architect recommend?
++ Move the job to the small model and keep the test set as a regression check || Equal measured quality at a lower price is a clear reason, and the check protects it over time.
+- Keep the most capable model, because the job might become more difficult in the future || Paying now for a possible future need isn't justified. The model can be changed then.
+- Split the emails evenly between both models to spread the risk of an outage || Both models come from the same service, and half of the job would still cost too much.
+- Use the small model first and check each of its results with the most capable one before saving it || Checking everything costs as much as before, plus the small model.
+
+@2
+A system prompt lists 45 separate rules, many of them exceptions to other rules. The assistant follows most but misses different ones each time. What is the best way to improve the prompt?
++ Rewrite it around a few explained principles, and test which rules are still needed || Fewer, explained principles are easier to apply to new cases than a long list of exceptions.
+- Number the rules by priority, so that the assistant knows which rule wins when two of them conflict || A strict order helps with some conflicts, but 45 rules remain, and the right priority often depends on the case.
+- Add a 46th rule which says that all the other rules are equally important || This gives no help when rules compete with each other.
+- Repeat the full list at the end of each user message during the conversation || This multiplies the tokens and keeps the confusing structure.
+
+@2
+An assistant should use a company's product names correctly. There are 40 names, and they rarely change. Where should they go?
++ In the stable part of the system prompt, before the cache breakpoint || A short, stable list that every request needs belongs in the cached prefix.
+- In a vector database that is searched before each answer, so that only the needed names are loaded || Search adds a step that can miss, for a list that easily fits in the prompt.
+- In a tool that the assistant can call when it is unsure of a name || The assistant may not notice that it is unsure, and each call takes time.
+- In a fine-tuned model that is trained again when a name changes || This is a heavy process for 40 words.
+
+@2
+A team notices that its assistant answers worse when 30 documents are supplied than when 5 well-chosen ones are, although both fit in the context window. What does this show?
++ Relevance matters as well as capacity, so documents should be selected with care || Irrelevant material competes for attention even when there is room for it.
+- The context window is smaller than documented, so the last 25 documents are cut off || Input that is too long produces an error. It isn't silently cut off.
+- The model can process only five documents in one request, whatever their length || There is no such limit on the number of texts.
+- The documents should be sent as 30 separate messages so that each one gets the same attention || Splitting them changes the form, not the amount of irrelevant content.
+
+@2
+A long conversation must change behavior midway: from now on, answers should be in formal language. The system prompt is large and cached. What is the most cache-friendly way to do this on a model that supports it?
++ Append a system message with the new instruction after the existing messages || The earlier prefix stays unchanged, so the cache still matches, and the instruction has operator authority.
+- Edit the system prompt at the start and send the full conversation again || A change at the start invalidates the cache for everything after it.
+- Delete the earlier messages so that only the new instruction remains || The conversation's content would be lost.
+- Switch to another model that uses formal language by default || Caches belong to one model, so everything would be processed again.
+
+@2
+An architect must choose the effort level for an agent that fixes software defects. What is the most reliable way to decide?
++ Compare success rate, cost per solved defect and time at several levels || The right level depends on the workload, and cost per completed task shows the real trade-off.
+- Choose the highest level, because defects are always worth the additional cost || Higher effort doesn't always improve results, so the gain has to be measured.
+- Choose the lowest level that solves one typical defect, and use it for all the others || One defect says little about the rest, so this is a guess and not a measurement.
+- Choose the level that the vendor used in its own published benchmarks || Published tests don't represent this code base.
+
+@2
+A legal team wants the assistant to explain how it reached a conclusion. Which request produces the most useful explanation for a reviewer?
++ The conclusion with its source clauses, its assumptions and what would change it || These parts can be checked against the documents, which is what a reviewer needs.
+- A detailed report of every thought the model had while it was working on the conclusion || A long account is hard to check and isn't guaranteed to reflect what caused the answer.
+- A percentage that shows how certain the model is about the conclusion || A number gives no reasons and may not be calibrated.
+- The conclusion only, because explanations make the answer less accurate || Stating evidence usually helps, and the reviewer needs it.
+
+@2
+A prompt for a medical coding tool was developed with ten examples, all of them simple cases. In production it performs badly on patients with several conditions. Which TWO actions are most useful?
++ Add examples with several conditions and their correct codes || Examples should cover the difficult patterns that occur in practice.
++ Add such cases to the evaluation set, so that the effect can be measured || Without them, nobody can tell whether the change works.
+- Add twenty more examples of simple cases to strengthen the format || The simple cases already work.
+- Remove all the examples, because examples always limit the model || Well-chosen examples are among the strongest ways to guide a model.
+- Tell the model that the patients are fictional || This has no connection with the error and is misleading.
+
+@2
+A support tool sends the conversation, 60 tool definitions and a long style guide with each request. Input tokens dominate the bill, but caching is already in use and works. What should be examined next?
++ Which tool definitions and style rules each type of request really needs || After caching, the next saving comes from not sending content that isn't used.
+- Whether the cache lifetime can be extended to a week for all requests || Such a lifetime isn't offered, and the cache is already working.
+- Whether shorter answers would noticeably reduce the total number of input tokens || Answers are output. They have only a small effect on later input.
+- Whether the same content could be sent as an image to save tokens || Images also cost tokens, and text in images is harder to use.
+
+@3
+An assistant has a tool that runs any SQL statement against the sales database. The security team asks for a safer integration that still answers varied questions. What is the best proposal?
++ A read-only database role on approved views, with limits on rows and run time || The database enforces what can be read and how much, while flexible questions remain possible.
+- The same tool, with a prompt that allows only SELECT statements || A prompt can be ignored or bypassed, and the role could still change data.
+- A filter in the application that rejects every statement containing DELETE, UPDATE or DROP || Text filters are easy to get around, and the role could still read everything.
+- A copy of the tool for each department, all using the same administrator account || The number of copies doesn't change the rights of the account.
+
+@3
+A travel agent calls a flight API that sometimes takes 20 seconds and fails in 5% of calls. When it fails, the whole conversation ends with an error. Which design is more robust?
++ A timeout with limited retries, then a clear tool error for the agent || Temporary faults are absorbed, and lasting ones are passed on in a form that the agent can handle.
+- Unlimited retries until the API answers, while the user sees a loading symbol || A longer outage would block the conversation forever.
+- The last known price from the cache, shown as if it were the current one || Cached data can be a useful fallback, but only if the customer is told how old it is.
+- Unlimited parallel calls, so that the first successful answer can be used || This multiplies the load on a service that is already struggling.
+
+@3
+A company wants Claude to work with its CRM, for which the vendor already offers a well-maintained remote MCP server with OAuth. What should the architect check before using it?
++ Which tools, data and scopes it exposes, and how it is updated and logged || A ready-made server saves work, but its access and its operation must be assessed.
+- Whether it was written in the same programming language as the company's own application || The protocol separates client and server, so the language doesn't matter.
+- Whether it can be started as a local process on each employee's computer without a login || A remote server is the right form for many users.
+- Whether all its tools can be enabled at once, so that no function is missing || Enabling everything contradicts least privilege and adds unneeded definitions.
+
+@3
+Search results for a technical handbook often contain half a table or a step without its heading. Answers are then incomplete. Which change addresses the cause?
++ Split along the document's structure, keep tables whole and add headings || The chunks lose meaning because they are cut at arbitrary points.
+- Ask the model to guess the missing parts of a table from its general knowledge || Guessing creates false technical data.
+- Reduce the chunk size so that more chunks fit into each prompt || Smaller pieces would cut tables and steps even more often.
+- Replace the embedding model with a newer one and keep the present way of splitting the text || Better embeddings don't restore content that was cut apart.
+
+@3
+An assistant finds the right documents for "How do I return an item?" but not for "I don't want this anymore, what now?" What is a suitable improvement to retrieval?
++ Rewrite the user's message into clear search queries before searching || A query step connects everyday language with the vocabulary of the documents.
+- Require users to choose from a list of official terms before they can ask || This makes the assistant harder to use and removes the benefit of free language.
+- Raise the number of results from 5 to 50, so that the right one is more likely to be included || The match is poor because the words differ. More results add mostly irrelevant text.
+- Increase the length of the answers, so that more topics are covered || The answer can't use a document that wasn't found.
+
+@3
+Several agents write to the same project plan. Sometimes one agent overwrites changes made by another a few seconds earlier. Which integration control solves this?
++ Version checks on write that reject updates based on an old version || Optimistic concurrency control detects the conflict where it happens.
+- A rule in each agent's prompt to read the plan again shortly before each change || This shortens the gap but doesn't close it. Another agent can still write in between.
+- A longer pause between the actions of each agent || This makes conflicts less likely, but doesn't exclude them.
+- A nightly backup of the plan that can be restored if something is lost || A restore would also remove newer correct changes.
+
+@3
+An application receives webhooks from a partner and starts an agent for each one. The partner sometimes sends the same event twice, and orders are then processed twice. What should be added?
++ A check on the event ID that ignores events already processed || Delivery "at least once" is common, so the receiver must recognize duplicates.
+- A request to the partner to send each event only once in future || Networks and retries make this impossible to guarantee.
+- A delay of one minute before each event is processed || The second event would be processed as well, only later.
+- A prompt that tells the agent to check whether a similar order was created recently || The check depends on the model, and two real orders can look alike.
+
+@3
+A production agent's quality dropped, and the team wants to know at which step. The logs contain only the user's question and the final answer. What is the most important improvement?
++ Traces of every model and tool call, with versions, under a common ID || Only a view of the individual steps shows where the process goes wrong.
+- A longer storage period for the existing logs, so that more cases are available || More records without the steps don't answer the question.
+- A dashboard that shows error rates, response times and token use for each day || These show that something changed, but not which step gave a wrong result.
+- A survey that asks users which step they believe has failed || Users see only the final answer.
+
+@3
+An agent platform offers 200 tools through tool search. An evaluation shows that the agent often fails to find the right tool, although it exists. Which measure is most likely to help?
++ Improve names and descriptions with the words that tasks really use || Tool search matches on these texts, so they decide whether a tool is found.
+- Load all 200 definitions at the start of each session, so that search is no longer needed || This brings back the context load that search was meant to avoid.
+- Give all tools a similar name so that they form a consistent family || Similar names make it harder to tell them apart.
+- Raise the limit on the agent's output, so that it can search for longer || The problem is the match, not the length of the output.
+
+@3
+A document service must accept PDFs, scanned images and spreadsheets from customers. What is the best structure for the intake?
++ Detect the type, convert and validate each file, and report failures clearly || Each format has its own needs, and checks at the start prevent silent errors later.
+- Convert everything to plain text with one tool, and skip files that produce errors during conversion || Scans and tables lose content, and customers don't learn about missing files.
+- Send the raw bytes of each file as text in the prompt and let the model find out the format || The model can't read a binary format as text.
+- Accept only PDFs, because models can't process other formats || Images can be processed, and spreadsheets can be converted.
+
+@3
+An internal chatbot must show salary bands only to HR staff. The documents are in one search index together with all other policies. Where should the restriction be applied?
++ In the search step, by filtering on the user's verified permissions || What the model never receives, it can't reveal.
+- In the answer step, by telling the model to leave out salary details for users outside HR || The data would already be in the context and could be drawn out.
+- In the user interface, by hiding numbers that look like salaries || The data has already been sent, and patterns miss some cases.
+- In a second model call that removes salary figures from answers for users outside HR || This is a useful extra layer, but the data has already reached the model and the filter can miss some of it.
+
+@3
+A partner's system can only exchange data through nightly files. The business wants an assistant that answers questions about partner orders. How should the architect deal with the delay?
++ Load the files into a store, and show the age of the data with each answer || Users can judge the answer correctly if they know how old the data is.
+- Tell the model to assume that all orders have moved one step further since the last file || Guessed progress would often be wrong.
+- Leave out any reference to the age of the data, to avoid confusing users || Users would take old data for current data.
+- Wait with the project until the partner offers an interface that delivers data in real time || Many questions can be answered well with yesterday's data, as long as its age is clear.
+
+@3
+Which TWO signs suggest that a capability should be offered as an MCP server and not as a tool inside one application?
++ Several different applications or clients need the same capability || A shared protocol avoids building it several times.
++ Another team owns the system and wants to control access and changes in one place || The server provides a clear border of responsibility.
+- The capability is needed in only one place and consists of a short calculation || A local function is simpler.
+- The capability must be available without any network connection between components || A separate service adds connections.
+- The capability is a writing guideline that needs no access to other systems || Instructions belong in a prompt or a Skill.
+
+@3
+An agent uses a tool that returns search results with internal IDs such as "8f3a-22c1". It then mixes up the IDs in later calls. What is the best improvement to the tool's response?
++ Return meaningful names together with short references for the next call || Readable identifiers lower the risk of confusion and help the agent to reason.
+- Return longer IDs, so that they are easier to tell apart || Longer random strings are even harder to handle correctly.
+- Return the results without any reference, so that nothing can be mixed up || The agent then can't refer to a result at all.
+- Return the full record behind each ID, so that the agent no longer needs the ID || The context would grow a lot, and the agent still needs a reference for later calls.
+
+@3
+A company runs the same assistant in its own app and through a cloud provider's platform. After a new API feature was adopted, the version on the cloud platform fails. What should the architect have planned for?
++ Differences in feature availability, with a fallback for each feature || New features don't reach every platform at the same time.
+- A separate prompt for each platform, because the same model behaves differently there || The failure comes from an unsupported feature, not from the wording of the prompt.
+- A larger number of retries on the cloud platform || A feature that isn't supported will also fail on the next attempt.
+- A rule to use only features that are older than five years || This is needlessly strict and gives up real benefits.
+
+@4
+A team has 60 evaluation cases for a contract assistant. All are contracts in English, while 35% of real contracts are in Spanish. The overall score is 94%. What should the architect say about this result?
++ It says nothing about Spanish; add such cases and report scores by language || An average over cases that leave out a large group hides that group's quality.
+- It is reliable, because the contracts have the same structure and legal meaning in both languages || Quality can differ between languages even when the content is similar, so it has to be measured.
+- It can be multiplied by 65% to estimate the overall quality || This would assume that every Spanish contract fails.
+- It is sufficient, because 60 cases are enough for any system || The number isn't the problem. The selection is.
+
+@4
+A chatbot is measured by the share of conversations that end without a transfer to a person. The share rises from 60% to 75% after an update, but complaints rise too. What is the most likely explanation?
++ The metric rewards avoiding transfers, even when the problem isn't solved || A proxy metric can improve while the real goal gets worse, so it needs a counterpart such as confirmed solutions.
+- The complaints come from customers who aren't used to better service yet || This assumes that the update is good and ignores the evidence.
+- The customers who complain now are the ones who would have been transferred and satisfied before || This may explain some complaints, but it is an effect of the wrong target and not the underlying reason.
+- The update has made the model slower, which always leads to more transfers || Transfers went down, so this doesn't match the data.
+
+@4
+An evaluation of a summary tool needs 500 human ratings, but experts have time for only 50. What is a sound approach?
++ Calibrate an LLM judge on the 50 ratings, then let it rate the rest || Scarce expert time is used where it has the most effect: defining and checking the standard.
+- Rate 50 summaries and claim that the other 450 are of the same quality || The estimate is uncertain, and rare errors stay hidden.
+- Let the tool itself rate all 500 summaries that it has written || Rating one's own work is prone to bias.
+- Let colleagues from other departments rate the other 450 with a short written guide || Without subject knowledge they can't judge whether the content is right.
+
+@4
+A fraud assistant finds 95 of 100 fraud cases, but marks 400 honest customers out of 10,000 as suspicious. Management knows only the figure "96% accuracy". What is missing for a good decision?
++ The two kinds of error, missed fraud and blocked honest customers, with their cost || With rare events, accuracy hides which errors happen and what they cost.
+- A more exact figure for accuracy, with two decimal places || More decimals don't separate the kinds of error.
+- The name of the model and the length of the prompt || These don't help to judge the effect on customers.
+- A comparison with the accuracy of the previous system on the same customers || This would help, but accuracy would still hide which kind of error was made.
+
+@4
+Two configurations are compared on 40 test cases. Configuration B wins on 22, A on 18. The team wants to choose B because it is "clearly better". What is the best response?
++ The gap may be chance; test more cases, or decide by cost and speed || A result of 22 to 18 is well within the range of random variation.
+- B is better, because it has won more than half of the cases || A small majority in a small sample isn't a reliable sign.
+- B is better, but only if a second run on the same 40 cases gives the same result || Repeating the same few cases reduces the variation between runs, not the uncertainty from the small selection.
+- The cases on which A won should be removed from the test || This would falsify the result.
+
+@4
+An assistant answers a question about opening hours wrongly. The trace shows that the tool returned the hours correctly, but in UTC. The assistant presented them as local time. What is the best fix?
++ Return local times with their time zone from the tool, and test such cases || The data was ambiguous for its purpose. A clear tool response prevents the error at its source.
+- Tell the model in the prompt to convert all times to the customer's zone || Without a zone in the data, the model can't know what it is converting from.
+- Remove the tool and write the opening hours into the prompt || The hours can change, and the general problem with times would remain.
+- Tell users to convert all times themselves || The error is passed on to the customer.
+
+@4
+A regression test fails after a model upgrade: answers are right, but dates are now written as "9 January 2027" where the test expects "2027-01-09". A downstream system reads these dates. What should be done?
++ Define the date format explicitly in the output schema, and keep the test || The format was an unspoken assumption. The system depends on it, so it must be a stated requirement.
+- Remove the test, because the content of the answers is still right || The downstream system would fail in production.
+- Go back to the old model for good and never upgrade || Old models are retired at some point, and the assumption would remain hidden.
+- Change the test so that it accepts both formats, since both dates are correct || The downstream system still needs a fixed format.
+
+@4
+A team wants to reduce the cost of an agent. It has three ideas: caching, a smaller model, and shorter tool results. In which order should they be tested?
++ Caching and shorter tool results first, then the smaller model with an evaluation || Measures without a loss of quality come first. Those with a trade-off need evidence.
+- The smaller model first, because the price list shows by far the largest difference there || It has the highest risk for quality and isn't needed if the others are enough.
+- All three at once, so that the full saving is reached immediately || If quality falls, nobody knows which measure caused it.
+- None of them, because each cost measure lowers quality || Caching doesn't change the content that the model sees.
+
+@4
+An agent solves 80% of its test tasks. In the failed cases it often stops too early and reports success. Which TWO measures address this?
++ Give the agent a way to check its result, such as running the tests, and require it before it reports success || Verification against reality replaces an unfounded claim.
++ Add a grader that checks the real end state and not the agent's report || The evaluation then measures what was achieved.
+- Ask the agent to sound more modest in its final report || The tone changes, but the task remains unfinished.
+- Shorten the time limit so that the agent finishes sooner || It already stops too early.
+- Count tasks as solved if the agent is sure of its result || This is exactly the wrong signal.
+
+@4
+A question-and-answer system has a budget of 300 ms for search and 3 seconds in total. Measurements show 250 ms for search, 400 ms for reranking and 4 seconds for the answer. Where should optimization start?
++ With the answer, by streaming, a shorter output or a faster model || Generation takes most of the time, so this is where the largest gain is possible.
+- With search, because it is close to the limit of its budget || It is within its budget and makes up only a small part.
+- With reranking, because it was not in the original plan || Removing it would save 400 ms, but the target would still be missed.
+- With search and reranking together, because both run before the first word appears || Together they take 650 ms. Even without them the target would be missed.
+
+@4
+A company tests a new assistant with volunteers from its own IT department. They rate it 4.7 out of 5. What limits the value of this result for a launch with customers?
++ The testers know the subject, so they differ from real customers || A test group should resemble the later users.
+- Ratings from people can never be used to evaluate a system || Human ratings are valuable if the group and the method are right.
+- A scale up to 5 is too short to measure the quality of an assistant || The length of the scale isn't the main limit here.
+- The volunteers rated the assistant, but their ratings weren't checked by an LLM judge || A judge can't replace the missing group of real customers.
+
+@4
+After an update, an assistant gives good answers to most questions, but the evaluation shows that it now finds only 70% of the relevant documents, down from 90%. Why should the team act although the answers still look good?
++ Missing evidence leads to incomplete answers that still sound convincing || Component metrics show weaknesses before users notice them.
+- The metric for search is always more important than the quality of the answers || Both matter. The end result remains the goal.
+- The remaining 70% will also be lost soon if the search index isn't rebuilt || Nothing in the data suggests that the value will keep falling.
+- The team should not act, because users judge only the answers || Users often can't recognize that something is missing.
+
+@5
+A bank's assistant explains credit decisions. The regulator demands that the reasons given are the real ones. The decision is made by a scoring system. What should the architect ensure?
++ The scoring system passes its actual factors, and the assistant only rewords them || The explanation is tied to the real cause and isn't invented by the model.
+- The assistant derives the most likely reasons from the customer's data and the bank's published criteria || Likely reasons may differ from the real ones.
+- The assistant gives the same general reasons to all customers || This doesn't explain the individual decision.
+- The assistant refuses to talk about reasons and refers to the terms of the contract || The duty to explain wouldn't be fulfilled.
+
+@5
+An online shop's assistant can be asked anything. In a workshop, the team lists possible misuse. Which finding needs a technical control and not just a line in the prompt?
++ It can create discount codes through a tool, without any upper limit || An action with financial effect needs a limit in code that can't be talked away.
+- It sometimes answers questions about the weather or other topics outside the shop || This is outside the topic, but causes little harm.
+- It occasionally uses a more casual tone than the shop's style guide allows || This is a question of style.
+- It recommends a competitor's product when customers ask for one directly || This is a business question that guidance in the prompt can handle.
+
+@5
+A company wants to use customer chats to improve its prompts. The chats contain names, addresses and health information. What should happen first?
++ Clarify the legal basis and purpose, and remove or replace personal data || Purpose, permission and data minimization come before any technical use.
+- Store the chats in a folder that only developers can open || Limited access is useful, but doesn't answer whether this use is allowed.
+- Use only chats that are older than one year || Age doesn't make personal data harmless.
+- Keep the chats only until the prompts have been improved, and then delete them || Deleting them early is good practice, but the use still needs a legal basis.
+
+@5
+An agent in accounting prepares payments, and an employee releases them. Which information should the release screen show so that the check is effective?
++ Recipient, amount, invoice and any deviation from earlier payments || The employee can recognize errors only if the relevant facts and anomalies are visible.
+- The agent's recommendation with a confidence value and a button to release || This encourages approval without a check.
+- The agent's complete log with all its intermediate steps || The important facts would be buried in detail.
+- The amount and the due date, so that the employee can decide quickly || A wrong recipient would go unnoticed.
+
+@5
+An HR assistant writes job advertisements. An analysis shows that it describes technical roles with words that, according to studies, put some groups off. Which measures are the most effective?
++ Guidelines with examples, an automatic term check and regular measurement || Prevention, checking and monitoring work together and can be demonstrated.
+- A note under each advertisement that it was written by AI || Transparency is useful, but doesn't change the wording.
+- A single review of all current advertisements by an outside expert || This improves today's texts, but new ones would show the same problem.
+- Trust in the applicants, who know that the wording isn't meant badly || The effect exists regardless of the intention.
+
+@5
+A model provider offers strong safety training. Why does a company in a regulated industry still need its own guardrails?
++ It knows its own rules, data and risks, which general training can't cover || Domain-specific limits have to be defined and enforced by the operator.
+- Safety training stops working as soon as a system prompt is used || It remains effective, but isn't specific to the company.
+- Providers aren't allowed to offer safety training to regulated industries || There is no such general rule.
+- Its own guardrails make tests with attackers unnecessary, because the rules are fixed in code || Tests are still needed to show that guardrails work.
+
+@5
+An assistant for employees is to be connected to the internet. The security team fears that confidential text could be sent out in search queries. Which TWO controls reduce this risk?
++ Check outgoing queries for confidential content and block them if it is found || The control acts at the point where data would leave.
++ Separate tasks with confidential data from tasks with internet access || Without confidential data in the context, nothing can leak.
+- Allow internet access only during office hours || The risk is the same at any time.
+- Tell the agent in its prompt never to include confidential text in search queries || This is guidance that a manipulated page or a mistake can defeat.
+- Use shorter answers so that less text is shown || The risk is in the queries, not in the answers.
+
+@5
+An AI register lists all AI systems in a company. One entry reads: "Chatbot, in use since May, no problems." What does a useful entry need in addition?
++ Purpose, owner, data used, risk level, controls and last review date || This information allows oversight and shows who has to act.
+- The number of lines of code and the programming language || These are technical details without relevance to risk.
+- The number of users, the monthly cost and the satisfaction rating since the launch || These describe use, not risk or responsibility.
+- The provider's price list || Costs are recorded elsewhere and say nothing about risk.
+
+@5
+In a red-team test, testers manage to get the assistant to give out internal prices by dividing the question into many harmless parts. What is the best lesson?
++ Limit the internal data it can reach, and also examine whole conversations || Checking single messages misses attacks over several steps, and data that can't be reached can't leak.
+- Block the testers' accounts, since they have broken the rules || The testers did their job. The weakness would remain.
+- Allow only one question per conversation || This would make the assistant almost useless, and attackers can start new conversations.
+- Add the question used in the test to a list of blocked questions || The next attacker will divide the question differently.
+
+@5
+A clinic's assistant sorts patient messages by urgency. When is an automatic decision without human review most defensible?
++ When a message is moved up in urgency, since an error costs only attention || The direction of the error decides. Moving up is safe, but moving down can harm a patient.
+- When a message is moved down in urgency, because this relieves the staff || An error could delay help in an emergency.
+- When the model reports a confidence of more than 90% in its decision || A model's own confidence may be badly calibrated, and an error downward can still harm a patient.
+- When the patient has written very politely || Tone says nothing about urgency.
+
+@5
+A company learns that a provider's terms for data use will change in two months. The architect is asked what to do. What is the best first step?
++ Compare them with the company's obligations and find the affected systems || Only this comparison shows whether a change to a system or contract is needed.
+- Switch off all AI systems on the same day || This causes damage without knowing whether there is a problem.
+- Wait until the terms apply and then examine them || The time to react would be lost.
+- Ask the provider for an exception that keeps the old terms for all of the company's systems || This may become necessary, but first the company has to know whether the new terms are a problem.
+
+@6
+A customer's request for proposal demands "no hallucinations". How should the architect answer?
++ Explain that they can't be excluded, and offer a measured error rate and sources || This is honest and gives the customer something that can be tested.
+- Confirm the requirement, because retrieval with source citations removes hallucinations completely || Retrieval reduces them, but errors remain possible.
+- Accept the requirement, but define hallucination in the contract so narrowly that it never applies || This hides the risk from the customer and damages trust when errors appear.
+- Advise the customer against any use of AI || Many uses are possible with suitable controls.
+
+@6
+A department head wants to extend a pilot project to all 40 branches after two successful weeks in one branch. What should the architect recommend?
++ An extension in stages, with success criteria and a decision after each stage || Branches differ, and stages limit the damage if assumptions prove wrong.
+- An extension to all branches at once, because the pilot was successful || One branch over two weeks doesn't show how the others will react.
+- Another year in the same branch to collect more data || This costs time without showing anything about other branches.
+- An extension to all branches that use the same software as the pilot branch || Similar software doesn't mean similar staff, customers or processes.
+
+@6
+A project ends, and the assistant goes into regular operation. Who should be named in the handover document, so that quality doesn't slowly decline?
++ An owner with time and authority to change prompts, evaluations and content || Without a responsible person, nobody reacts to changed products, policies or models.
+- The consultant who wrote the first prompts, under a contract for questions that come up later || External persons aren't permanently available.
+- All users together, since they notice errors first || When everybody is responsible, nobody acts.
+- Nobody, since the system has been tested completely || Models, data and needs change after the test.
+
+@6
+Two departments want different things from an assistant: sales wants quick answers, and legal wants every answer checked by a person. What is the best way to reach a decision?
++ Sort the questions by risk, and agree on speed and checks for each type || The conflict can be resolved when it's discussed for concrete cases and not in general.
+- Let the department with the larger budget decide for both || Budget doesn't say which risk is acceptable.
+- Build two assistants that don't know about each other || Customers could receive contradictory answers.
+- Start with a person checking every answer, and drop the check after three months || This delays the conflict. After three months the risky questions would go unchecked.
+
+@6
+In a status meeting, managers ask whether the assistant is "good". The team has a page with 25 metrics. Which TWO pieces of information should come first?
++ The result for the agreed business goal, compared with the starting point || This answers the question of benefit.
++ The most important open risk, and the decision that is needed || Managers need to know where they have to act.
+- The average number of tokens per request over the last 30 days || This is a detail for the team.
+- A list of all changes to the prompt since the beginning || This doesn't show an effect.
+- The technical names of the models that were tested || They don't help to answer the question.
+
+@7
+A company introduces Claude Code to 200 developers. After a month, some teams are very successful and others hardly use it. What is the best next step?
++ Find out what the successful teams do, and share their setups and examples || Working practices from the company's own teams are the most convincing help.
+- Require every developer to send at least 20 prompts a day || This creates activity, not benefit.
+- Give all teams the same two-hour training that the vendor offers for beginners || Training can help, but it doesn't use what already works in this company.
+- Wait another year, because habits change by themselves || The potential would remain unused.
+
+@7
+A team has a hook that formats code after each edit. It takes 45 seconds, and developers complain about slow sessions. What is the best improvement?
++ Format only the changed file, and move slow checks to the end or to CI || Quick feedback stays in the session, while expensive checks run less often.
+- Remove all hooks and ask Claude to format the code carefully || The guarantee that a hook gives would be lost.
+- Tell developers to make fewer edits per session || This adapts the work to the tool.
+- Raise the hook's timeout so that it no longer stops before it has finished || The hook does finish. It is just slow.
+
+@7
+A platform team wants to give Claude Code access to the company's ticket system in all projects. Credentials must not be in the repository. Which approach is right?
++ A shared MCP configuration, with each user signing in personally || The configuration is shared, while the secrets stay with the individual users.
+- A shared MCP configuration that contains the platform team's access token || The secret would be visible in the repository's history.
+- A description of the ticket system in CLAUDE.md, including a password || This has the same problem and gives no connection.
+- A screenshot of the ticket system in each project folder || This is neither current nor usable.
+
+@7
+An AI-assisted review of pull requests finds many trivial issues, and developers begin to ignore all its comments. What should be changed?
++ Limit it to serious categories, and measure how many comments lead to a change || Fewer, relevant comments win back attention, and the measurement shows whether it works.
+- Block merging until each comment has been answered || This increases the annoyance and slows down the work.
+- Use a more capable model that explains each of its comments in more detail || Longer comments on trivial issues are still ignored.
+- Hide the comments and send them by email once a month || The feedback would come far too late.
+
+@7
+A build agent runs in CI with a token that can write to all of the company's repositories. It only needs to comment on pull requests in one of them. What should be changed?
++ Give it a short-lived token limited to comments in this repository || The possible damage is limited if the token is leaked or misused.
+- Keep the token, but store it in an encrypted file in the repository || The rights would still be far too broad.
+- Keep the token and check once a year whether it has been misused || Misuse would be found much too late.
+- Let the agent use the personal account of the developer who opened the pull request || Actions could no longer be told apart, and the rights would be broad again.
