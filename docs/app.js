@@ -7,7 +7,7 @@ const CERTS = {
     domains: [['Solution design and architecture', 18], ['Models, prompting and context', 13], ['Integration', 21],
       ['Evaluation, testing and optimization', 17], ['Governance, safety and risk', 16],
       ['Stakeholders and lifecycle', 7], ['Developer productivity', 8]],
-    exams: [1, 2, 3].map(n => [`architect-${n}`, `Practice exam ${n}`]),
+    exams: [1, 2, 3, 4, 5].map(n => [`architect-${n}`, `Practice exam ${n}`]),
   },
   developer: {
     name: 'Developer Foundations', code: 'CCDV-F', minutes: 120,
